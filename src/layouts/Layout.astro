@@ -1,0 +1,103 @@
+---
+// Base Layout - wraps all pages
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPage?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+  jsonLd?: Record<string, any>[];
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  currentPage = 'home',
+  canonicalPath = '/',
+  ogImage,
+  ogType,
+  publishedTime,
+  modifiedTime,
+  author,
+  section,
+  tags,
+  jsonLd,
+  noIndex = false,
+} = Astro.props;
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const fullTitle = canonicalPath === '/' ? title : `${title} | Roy Snehasish`;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+
+    <SEO
+      title={fullTitle}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      ogType={ogType}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      author={author}
+      section={section}
+      tags={tags}
+      jsonLd={jsonLd}
+      noIndex={noIndex}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <Header currentPage={currentPage} />
+
+    <main id="main" role="main">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Theme toggle (optional) -->
+    <script is:inline>
+      // Respect system preference, no localStorage (privacy-friendly)
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const applyTheme = (isDark: boolean) => {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      };
+      applyTheme(mediaQuery.matches);
+      mediaQuery.addEventListener('change', (e) => applyTheme(e.matches));
+    </script>
+
+    <!-- Netlify Forms spam protection (honeypot is in form) -->
+    <script is:inline>
+      // Simple form enhancement - show loading state
+      document.querySelectorAll('form[data-netlify="true"]').forEach(form => {
+        form.addEventListener('submit', () => {
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

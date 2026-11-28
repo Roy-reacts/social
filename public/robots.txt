@@ -1,0 +1,5 @@
+# [REPLACE: your-domain.com] — Update when you add a custom domain
+User-agent: *
+Allow: /
+
+Sitemap: https://[REPLACE: your-domain.com]/sitemap.xml

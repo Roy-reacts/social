@@ -1,0 +1,236 @@
+---
+// Example Blog Post Template — COPY THIS FOLDER AND RENAME FOR EACH ARTICLE
+// Delete this file after creating your real blog posts
+
+import Layout from '../../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = '[REPLACE: Article Title] | Notes | Roy Snehasish';
+const description = '[REPLACE: One-sentence summary for meta description — under 160 chars]';
+
+const jsonLd = [{
+  '@type': 'BlogPosting',
+  '@id': `${siteUrl}/blog/example-article/`,
+  headline: '[REPLACE: Article Title]',
+  description: '[REPLACE: Description]',
+  image: `${siteUrl}/images/blog/example-article.jpg`,
+  datePublished: '[REPLACE: YYYY-MM-DD]',
+  dateModified: '[REPLACE: YYYY-MM-DD]',
+  author: { '@id': `${siteUrl}#person` },
+  publisher: { '@id': `${siteUrl}#person` },
+  mainEntityOfPage: { '@id': `${siteUrl}/blog/example-article/` },
+  keywords: '[REPLACE: keyword1, keyword2, keyword3]',
+  articleSection: '[REPLACE: WordPress / React / Node.js / Freelance / Full-Stack]'
+}];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="blog"
+  canonicalPath="/blog/example-article/"
+  jsonLd={jsonLd}
+  ogImage="/images/blog/example-article.jpg"
+  ogType="article"
+  publishedTime="[REPLACE: YYYY-MM-DD]"
+  modifiedTime="[REPLACE: YYYY-MM-DD]"
+  section="[REPLACE: Category]"
+  tags={['[REPLACE: tag1]', '[REPLACE: tag2]', '[REPLACE: tag3]']}
+>
+  <article class="blog-post">
+    <header class="post-header">
+      <span class="badge post-category">[REPLACE: Category]</span>
+      <h1>[REPLACE: Article Title]</h1>
+      <p class="post-lead">[REPLACE: 2-3 sentence hook — what will the reader learn? Why does this matter?]</p>
+      <div class="post-meta-full">
+        <time datetime="[REPLACE: YYYY-MM-DD]">[REPLACE: Month DD, YYYY]</time>
+        <span class="post-read-time">[REPLACE: X min read]</span>
+      </div>
+    </header>
+
+    <div class="post-toc">
+      <h3>In This Article</h3>
+      <nav>
+        <ul>
+          <li><a href="#section-1">[REPLACE: Section 1 Heading]</a></li>
+          <li><a href="#section-2">[REPLACE: Section 2 Heading]</a></li>
+          <li><a href="#section-3">[REPLACE: Section 3 Heading]</a></li>
+          <li><a href="#conclusion">Key Takeaways</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section id="section-1">
+      <h2>[REPLACE: Section 1 Heading]</h2>
+      <p>[REPLACE: Content...]</p>
+
+      <h3>Sub-heading</h3>
+      <p>[REPLACE: Content...]</p>
+
+      <pre><code>[REPLACE: Code example if applicable]</code></pre>
+    </section>
+
+    <section id="section-2">
+      <h2>[REPLACE: Section 2 Heading]</h2>
+      <p>[REPLACE: Content...]</p>
+
+      <h3>Sub-heading</h3>
+      <p>[REPLACE: Content...]</p>
+
+      <ul>
+        <li>[REPLACE: Bullet point]</li>
+        <li>[REPLACE: Bullet point]</li>
+        <li>[REPLACE: Bullet point]</li>
+      </ul>
+    </section>
+
+    <section id="section-3">
+      <h2>[REPLACE: Section 3 Heading]</h2>
+      <p>[REPLACE: Content...]</p>
+
+      <h3>Common Mistakes to Avoid</h3>
+      <ol>
+        <li>[REPLACE: Mistake 1]</li>
+        <li>[REPLACE: Mistake 2]</li>
+        <li>[REPLACE: Mistake 3]</li>
+      </ol>
+    </section>
+
+    <section id="conclusion">
+      <h2>Key Takeaways</h2>
+      <ul>
+        <li>[REPLACE: Takeaway 1]</li>
+        <li>[REPLACE: Takeaway 2]</li>
+        <li>[REPLACE: Takeaway 3]</li>
+      </ul>
+    </section>
+
+    <footer class="post-footer">
+      <hr />
+      <p><strong>Need help with this?</strong> <a href="/contact/">I'm available for hire</a> — let's fix it together.</p>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .blog-post {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .post-header {
+    text-align: center;
+    margin-bottom: var(--space-10);
+  }
+
+  .post-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: var(--space-4) auto 0;
+  }
+
+  .post-meta-full {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+
+  .post-toc {
+    background: var(--color-bg-muted);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-10);
+  }
+
+  .post-toc h3 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+  }
+
+  .post-toc nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .post-toc a {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .post-toc a:hover {
+    color: var(--color-accent);
+  }
+
+  .blog-post h2 {
+    margin: var(--space-12) 0 var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .blog-post h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .blog-post h3 {
+    margin: var(--space-8) 0 var(--space-3);
+  }
+
+  .blog-post ul,
+  .blog-post ol {
+    padding-left: var(--space-5);
+    margin: var(--space-4) 0;
+  }
+
+  .blog-post li {
+    margin-bottom: var(--space-2);
+  }
+
+  .blog-post pre {
+    background: #1A1A2E;
+    color: #E2E1DC;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: var(--space-6) 0;
+  }
+
+  .blog-post code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .blog-post pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .blog-post img {
+    border-radius: var(--radius-lg);
+    margin: var(--space-8) 0;
+  }
+
+  .post-footer {
+    margin-top: var(--space-16);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .post-footer a {
+    font-weight: var(--weight-semibold);
+  }
+</style>

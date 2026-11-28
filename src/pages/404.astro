@@ -1,0 +1,124 @@
+---
+// Custom 404 Page
+import Layout from './layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = 'Page Not Found | Roy Snehasish';
+const description = 'The page you\'re looking for doesn\'t exist. Let\'s get you back on track.';
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    '@id': `${siteUrl}/404/#page`,
+    name: 'Page Not Found',
+    description: 'The page you\'re looking for doesn\'t exist.',
+    author: { '@id': `${siteUrl}#person` }
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="404"
+  canonicalPath="/404/"
+  jsonLd={jsonLd}
+  noIndex={true}
+>
+  <section class="error-section" aria-labelledby="error-title">
+    <div class="container">
+      <div class="error-content">
+        <h1 id="error-title" class="error-code">404</h1>
+        <h2>Page Not Found</h2>
+        <p class="error-message">Sorry, the page you're looking for doesn't exist or has been moved.</p>
+
+        <div class="error-actions">
+          <a href="/" class="btn btn-primary btn-lg">Go Home</a>
+          <a href="/contact/" class="btn btn-secondary btn-lg">Contact Me</a>
+        </div>
+
+        <nav class="error-links" aria-label="Useful links">
+          <ul role="list">
+            <li><a href="/services/">Services & Pricing</a></li>
+            <li><a href="/work/">Case Studies</a></li>
+            <li><a href="/about/">About Me</a></li>
+            <li><a href="/blog/">Notes</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <p class="error-note">If you followed a link from another site, please <a href="/contact/">let me know</a> so I can fix it.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .error-section {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-16) 0;
+    text-align: center;
+  }
+
+  .error-code {
+    font-size: clamp(6rem, 15vw, 12rem);
+    font-weight: var(--weight-bold);
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: var(--space-4);
+    font-family: var(--font-mono);
+  }
+
+  .error-content h2 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .error-message {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .error-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-10);
+  }
+
+  .error-links {
+    margin-bottom: var(--space-8);
+  }
+
+  .error-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .error-links a {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .error-links a:hover {
+    color: var(--color-accent);
+  }
+
+  .error-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+</style>

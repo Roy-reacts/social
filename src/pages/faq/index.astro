@@ -1,0 +1,277 @@
+---
+// FAQ Page
+import Layout from '../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = 'FAQ | Roy Snehasish';
+const description = 'Answers to common questions about my freelance web development services: pricing, revisions, access/security, payment terms, post-delivery support, and what I don\'t do.';
+
+const jsonLd = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${siteUrl}/faq/#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How do you quote projects — fixed price or hourly?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'I quote fixed prices for almost all work. After a brief scoping call (or async exchange), you get a written quote with scope, deliverables, timeline, and payment terms. No hourly surprises. For ongoing maintenance, monthly retainers are available.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How many revisions are included?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Two rounds of revisions are included in every fixed-price project. Additional revisions are billed at a pre-agreed rate (typically $75–$150/hour depending on complexity). I document scope clearly upfront so revisions stay minimal.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need to give you admin/root access to my server or repo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For bug fixes: I prefer a repo clone + database dump (anonymized if needed) so I can reproduce locally. For WordPress: a staging site or temporary admin account works. For MVPs: I deploy to your infrastructure (Vercel, Railway, AWS, etc.) via your account — I never need your root credentials. I\'m happy to sign an NDA first.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'What are your payment terms?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '50% deposit to start, 50% on delivery (before final handover). For projects over $5,000 or 4+ weeks, I may split into 3 milestones (30/40/30). Payments via Stripe link (card), PayPal, or bank transfer (WISE for international). Fiverr orders use Fiverr\'s escrow system.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'What support do you provide after delivery?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Bug fixes & WordPress fixes: 14 days of post-delivery support included. Custom WordPress sites & full-stack MVPs: 30 days included. This covers bugs in my work, not new features or third-party changes. After that, monthly maintenance retainers are available.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'What won\'t you do?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'I don\'t: build on Wix/Squarespace/Shopify (WordPress only), do pure design work (I implement designs, don\'t create them from scratch), work on adult/gambling/crypto projects, take on projects with unrealistic deadlines (< 1 week for anything substantial), or work without a written agreement.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Can you work with my existing team or agency?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. I regularly subcontract for agencies and collaborate with in-house teams. I follow your Git workflow, code review process, and communication tools. I\'m comfortable with Jira, Linear, GitHub Projects, Slack (async), and Notion.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Do you offer a warranty or guarantee?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'I guarantee the delivered work matches the agreed scope and is free of bugs I introduced for the support period (14–30 days). I don\'t guarantee business outcomes (traffic, conversions, revenue) — those depend on factors outside my control. If a bug I fixed reappears due to my error, I fix it free.'
+        }
+      }
+    ]
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="faq"
+  canonicalPath="/faq/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/faq/","name":"FAQ"}}]}'>
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">FAQ</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Frequently Asked Questions</h1>
+      <p class="page-description">Straight answers to the questions I hear most. Can't find yours? <a href="/contact/" class="text-accent">Ask me directly</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ Content -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <header class="section-header" style="margin-bottom: var(--space-10);">
+        <h2 id="faq-title" class="visually-hidden">Questions & Answers</h2>
+      </header>
+
+      <div class="faq-grid">
+        <!-- FAQ 1 -->
+        <article class="card faq-item">
+          <h3>How do you quote projects — fixed price or hourly?</h3>
+          <div class="faq-answer">
+            <p>I quote <strong>fixed prices</strong> for almost all work. After a brief scoping call (or async exchange via email/Loom), you get a written quote with:</p>
+            <ul role="list">
+              <li>Exact scope & deliverables</li>
+              <li>Timeline with milestones</li>
+              <li>Payment terms</li>
+              <li>What's <em>not</em> included</li>
+            </ul>
+            <p>No hourly surprises. For ongoing maintenance, monthly retainers are available.</p>
+          </div>
+        </article>
+
+        <!-- FAQ 2 -->
+        <article class="card faq-item">
+          <h3>How many revisions are included?</h3>
+          <div class="faq-answer">
+            <p><strong>Two rounds of revisions</strong> are included in every fixed-price project.</p>
+            <p>Additional revisions are billed at a pre-agreed rate (typically <strong>$75–$150/hour</strong> depending on complexity). I document scope clearly upfront so revisions stay minimal.</p>
+          </div>
+        </article>
+
+        <!-- FAQ 3 -->
+        <article class="card faq-item">
+          <h3>Do I need to give you admin/root access to my server or repo?</h3>
+          <div class="faq-answer">
+            <p><strong>No.</strong> Here's how access works per service:</p>
+            <ul role="list">
+              <li><strong>Bug fixes:</strong> I prefer a repo clone + database dump (anonymized if needed) so I can reproduce locally.</li>
+              <li><strong>WordPress:</strong> A staging site or temporary admin account works. I never need FTP/SSH root.</li>
+              <li><strong>MVPs:</strong> I deploy to <em>your</em> infrastructure (Vercel, Railway, AWS, etc.) via your account — I never need your root credentials.</li>
+            </ul>
+            <p>I'm happy to sign an <strong>NDA first</strong> before any access is shared.</p>
+          </div>
+        </article>
+
+        <!-- FAQ 4 -->
+        <article class="card faq-item">
+          <h3>What are your payment terms?</h3>
+          <div class="faq-answer">
+            <ul role="list">
+              <li><strong>Standard:</strong> 50% deposit to start, 50% on delivery (before final handover)</li>
+              <li><strong>Large projects ($5K+ / 4+ weeks):</strong> 3 milestones — 30% / 40% / 30%</li>
+              <li><strong>Retainers:</strong> Monthly, paid in advance</li>
+            </ul>
+            <p><strong>Methods:</strong> Stripe link (card), PayPal, or bank transfer (WISE for international). Fiverr orders use Fiverr's escrow system.</p>
+          </div>
+        </article>
+
+        <!-- FAQ 5 -->
+        <article class="card faq-item">
+          <h3>What support do you provide after delivery?</h3>
+          <div class="faq-answer">
+            <ul role="list">
+              <li><strong>Bug fixes & WordPress fixes:</strong> 14 days included</li>
+              <li><strong>Custom WordPress sites & full-stack MVPs:</strong> 30 days included</li>
+            </ul>
+            <p>This covers bugs in <em>my work</em>, not new features, content changes, or third-party updates (plugin updates, API changes, etc.).</p>
+            <p>After the included period, <strong>monthly maintenance retainers</strong> are available (updates, monitoring, priority support).</p>
+          </div>
+        </article>
+
+        <!-- FAQ 6 -->
+        <article class="card faq-item">
+          <h3>What won't you do?</h3>
+          <div class="faq-answer">
+            <p>I don't take on:</p>
+            <ul role="list">
+              <li>Wix / Squarespace / Shopify builds (WordPress only)</li>
+              <li>Pure design work — I implement designs (Figma, Adobe XD), don't create them from scratch</li>
+              <li>Adult, gambling, or crypto/token projects</li>
+              <li>Projects with unrealistic deadlines (< 1 week for anything substantial)</li>
+              <li>Work without a written agreement/scope document</li>
+              <li>White-label work where I can't be credited (I'm open to discussion on this)</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- FAQ 7 -->
+        <article class="card faq-item">
+          <h3>Can you work with my existing team or agency?</h3>
+          <div class="faq-answer">
+            <p><strong>Yes.</strong> I regularly subcontract for agencies and collaborate with in-house teams.</p>
+            <p>I follow your Git workflow, code review process, and communication tools. Comfortable with:</p>
+            <ul role="list">
+              <li>Jira, Linear, GitHub Projects, Trello</li>
+              <li>Slack (async), Microsoft Teams, Email</li>
+              <li>Notion, Confluence, Google Docs</li>
+              <li>Code review via GitHub/GitLab PRs</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- FAQ 8 -->
+        <article class="card faq-item">
+          <h3>Do you offer a warranty or guarantee?</h3>
+          <div class="faq-answer">
+            <p>I guarantee the delivered work:</p>
+            <ul role="list">
+              <li>Matches the agreed scope</li>
+              <li>Is free of bugs <em>I introduced</em> for the support period (14–30 days)</li>
+            </ul>
+            <p><strong>I don't guarantee business outcomes</strong> (traffic, conversions, revenue) — those depend on factors outside my control (marketing, product-market fit, competition, etc.).</p>
+            <p>If a bug I fixed reappears due to my error, I fix it free during the support period.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Still have questions? -->
+      <div class="text-center mt-12">
+        <h3>Still Have Questions?</h3>
+        <p class="text-muted mt-4">Can't find your answer above? I'm happy to clarify.</p>
+        <a href="/contact/" class="btn btn-primary mt-6">Ask Me Directly</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 768px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .faq-item {
+    padding: var(--space-6);
+  }
+
+  .faq-item h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .faq-answer p {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-base);
+  }
+
+  .faq-answer ul {
+    padding-left: var(--space-5);
+    margin: var(--space-3) 0;
+  }
+
+  .faq-answer li {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .faq-answer strong {
+    color: var(--color-text);
+  }
+
+  .faq-answer em {
+    color: var(--color-text-muted);
+  }
+</style>

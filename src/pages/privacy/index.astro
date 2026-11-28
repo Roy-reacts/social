@@ -1,0 +1,152 @@
+---
+// Privacy Policy Page
+import Layout from '../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = 'Privacy Policy | Roy Snehasish';
+const description = 'Privacy policy for Roy Snehasish freelance web development services. How we collect, use, and protect your data.';
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    '@id': `${siteUrl}/privacy/#page`,
+    name: 'Privacy Policy',
+    description: 'Privacy policy for Roy Snehasish freelance web development services.',
+    author: { '@id': `${siteUrl}#person` },
+    publisher: { '@id': `${siteUrl}#person` }
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="privacy"
+  canonicalPath="/privacy/"
+  jsonLd={jsonLd}
+  noIndex={true}
+>
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Privacy Policy</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Privacy Policy</h1>
+      <p class="page-description">Last updated: [REPLACE: YYYY-MM-DD]</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privacy-content">
+    <div class="container">
+      <div class="policy-content" style="max-width: 800px; margin: 0 auto;">
+        <h2>1. Who I Am</h2>
+        <p>This privacy policy covers the website <strong>[REPLACE: your-domain.com]</strong> operated by <strong>Roy Snehasish</strong>, a freelance web developer based in Bangladesh.</p>
+        <p>Contact: <a href="mailto:[REPLACE: contact@email.com]">[REPLACE: contact@email.com]</a></p>
+
+        <h2>2. What Data I Collect</h2>
+        <h3>Contact Form Data</h3>
+        <p>When you submit the contact form, I collect:</p>
+        <ul>
+          <li>Name</li>
+          <li>Email address</li>
+          <li>Project details (description, budget, timeline, URLs)</li>
+        </ul>
+        <p>This data is submitted via <strong>Netlify Forms</strong> and stored in Netlify's dashboard. I receive an email notification with your submission.</p>
+
+        <h3>Analytics (Optional)</h3>
+        <p><strong>This site does not currently use analytics tracking.</strong> If analytics are added in the future, they will be privacy-friendly (e.g., Plausible, Fathom, or self-hosted Umami) with no cookies and no personal data collection. This policy will be updated accordingly.</p>
+
+        <h3>Server Logs</h3>
+        <p>Netlify (my hosting provider) collects standard server logs including IP address, user agent, requested URL, and timestamp. These are used for security and performance monitoring and are retained per Netlify's policy.</p>
+
+        <h2>3. How I Use Your Data</h2>
+        <ul>
+          <li>To respond to your inquiry and provide a quote</li>
+          <li>To communicate about your project if we work together</li>
+          <li>To meet legal obligations (e.g., tax records for invoices)</li>
+        </ul>
+        <p>I do <strong>not</strong> use your data for marketing, newsletters, or share it with third parties except as needed to deliver your project (e.g., deploying to your Vercel/Netlify account with your permission).</p>
+
+        <h2>4. Data Retention</h2>
+        <ul>
+          <li>Contact form submissions: Retained for <strong>2 years</strong> after last contact, then deleted.</li>
+          <li>Project-related communications & files: Retained for <strong>7 years</strong> for tax/legal compliance, then securely deleted.</li>
+          <li>Server logs: Per Netlify's retention policy.</li>
+        </ul>
+
+        <h2>5. Your Rights</h2>
+        <p>You have the right to:</p>
+        <ul>
+          <li>Access the personal data I hold about you</li>
+          <li>Request correction of inaccurate data</li>
+          <li>Request deletion of your data (subject to legal retention requirements)</li>
+          <li>Object to processing</li>
+          <li>Data portability</li>
+        </ul>
+        <p>To exercise these rights, email <a href="mailto:[REPLACE: contact@email.com]">[REPLACE: contact@email.com]</a>.</p>
+
+        <h2>6. International Transfers</h2>
+        <p>I am based in Bangladesh. If you are in the EU/UK, your contact form data is transferred to Bangladesh for processing. This transfer is necessary for me to respond to your inquiry and perform any subsequent contract. Bangladesh does not have an EU adequacy decision, so I rely on <strong>Standard Contractual Clauses</strong> and the fact that you initiated the contact voluntarily.</p>
+
+        <h2>7. Security</h2>
+        <p>I use HTTPS everywhere, Netlify's DDoS protection, and follow security best practices for handling project credentials (no root access, NDA on request, secure password storage via 1Password).</p>
+
+        <h2>8. Third-Party Links</h2>
+        <p>This site links to <a href="https://www.fiverr.com/roysnehasish" target="_blank" rel="noopener noreferrer">my Fiverr profile</a>. Fiverr has its own privacy policy. I am not responsible for their data practices.</p>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>I may update this policy. Changes will be posted here with a new "Last updated" date. For material changes, I'll add a notice on the homepage.</p>
+
+        <h2>10. Contact</h2>
+        <p>Questions about this policy? Email <a href="mailto:[REPLACE: contact@email.com]">[REPLACE: contact@email.com]</a>.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .policy-content h2 {
+    margin: var(--space-10) 0 var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .policy-content h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .policy-content h3 {
+    margin: var(--space-6) 0 var(--space-3);
+  }
+
+  .policy-content p {
+    margin-bottom: var(--space-4);
+  }
+
+  .policy-content ul {
+    padding-left: var(--space-5);
+    margin: var(--space-3) 0;
+  }
+
+  .policy-content li {
+    margin-bottom: var(--space-2);
+  }
+
+  .policy-content strong {
+    color: var(--color-text);
+  }
+
+  .policy-content a {
+    color: var(--color-accent);
+  }
+
+  .policy-content a:hover {
+    color: var(--color-accent-hover);
+  }
+</style>

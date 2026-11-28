@@ -1,0 +1,529 @@
+---
+// About Page
+import Layout from '../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = 'About Me | Roy Snehasish';
+const description = 'Roy Snehasish — freelance web developer with 7+ years experience in React, Node.js, WordPress, and full-stack development. Based in Bangladesh, working with international clients worldwide.';
+
+const jsonLd = [
+  {
+    '@type': 'AboutPage',
+    '@id': `${siteUrl}/about/#page`,
+    name: 'About Roy Snehasish',
+    description: 'Freelance web developer with 7+ years experience. Specializing in React/Node.js bug fixes, WordPress optimization, custom WordPress sites, and full-stack MVPs.',
+    author: { '@id': `${siteUrl}#person` },
+    mainEntity: { '@id': `${siteUrl}#person` }
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="about"
+  canonicalPath="/about/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/about/","name":"About"}}]}'>
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">About</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">About Me</h1>
+      <p class="page-description">7 years building for the web. Based in Bangladesh. Working worldwide.</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-main">
+          <h2 id="intro-title">Hi, I'm Roy.</h2>
+          <p>
+            I'm a freelance web developer with <strong>7+ years of experience</strong> helping clients fix broken code, optimize slow sites, and build new products from scratch.
+          </p>
+          <p>
+            I started with WordPress and PHP, moved into React and Node.js, and now work across the full stack. My sweet spot is the intersection of <strong>technical depth</strong> and <strong>business pragmatism</strong> — I don't just write code; I solve the problem you're actually facing.
+          </p>
+          <p>
+            I'm based in <strong>Bangladesh (UTC+6)</strong> and work with clients across the US, UK, EU, and Australia. I maintain overlap hours for US/EU time zones and communicate fluently in English.
+          </p>
+
+          <h3 id="values-title">How I Work</h3>
+          <ul class="values-list" role="list">
+            <li>
+              <strong>Fixed-price, not hourly.</strong> You know the cost upfront. No surprises.
+            </li>
+            <li>
+              <strong>Direct communication.</strong> You talk to me — no project managers, no account handlers.
+            </li>
+            <li>
+              <strong>Code you own.</strong> No vendor lock-in. Clean, documented, deployed to your infrastructure.
+            </li>
+            <li>
+              <strong>Post-launch support included.</strong> 14–30 days depending on the project. I don't disappear after delivery.
+            </li>
+            <li>
+              <strong>Honest about scope.</strong> If something isn't a good fit, I'll tell you and refer you to someone who can help.
+            </li>
+          </ul>
+        </div>
+
+        <aside class="about-sidebar">
+          <div class="card profile-card">
+            <div class="profile-image">
+              <div class="profile-placeholder" aria-label="Roy Snehasish - profile photo placeholder">
+                <span class="initials">RS</span>
+              </div>
+            </div>
+            <h3>Roy Snehasish</h3>
+            <p class="profile-title">Freelance Web Developer</p>
+            <p class="profile-location">🇧🇩 Bangladesh (UTC+6)</p>
+            <div class="profile-links">
+              <a href="https://www.fiverr.com/roysnehasish" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block">Fiverr Profile</a>
+              <a href="/contact/" class="btn btn-primary btn-sm btn-block">Hire Me</a>
+            </div>
+          </div>
+
+          <div class="card stats-card">
+            <h3>At a Glance</h3>
+            <dl class="stats-list">
+              <dt>Years Experience</dt><dd>7+</dd>
+              <dt>Primary Stack</dt><dd>React, Node.js, WordPress</dd>
+              <dt>Time Zone</dt><dd>UTC+6 (Bangladesh)</dd>
+              <dt>Availability</dt><dd>[REPLACE: hours, e.g., Mon-Fri 9am-6pm UTC+6]</dd>
+              <dt>Languages</dt><dd>English (fluent), Bengali (native)</dd>
+              <dt>Response Time</dt><dd>< 24h weekdays</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools & Technologies -->
+  <section class="section" style="background: var(--color-bg-muted);" aria-labelledby="tools-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="tools-title">Tools & Technologies</h2>
+        <p>What I use day-to-day. Always learning, always pragmatic about choices.</p>
+      </header>
+
+      <div class="tools-grid">
+        <div class="tool-category">
+          <h3>Frontend</h3>
+          <ul role="list">
+            <li>React / Next.js / TypeScript</li>
+            <li>Tailwind CSS / shadcn/ui</li>
+            <li>Vite / Vitest / Playwright</li>
+            <li>TanStack Query / React Hook Form / Zod</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <h3>Backend</h3>
+          <ul role="list">
+            <li>Node.js / Express / Fastify</li>
+            <li>Next.js API Routes / tRPC</li>
+            <li>PostgreSQL / MongoDB / Supabase</li>
+            <li>Prisma / Drizzle / Mongoose</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <h3>WordPress</h3>
+          <ul role="list">
+            <li>Elementor Pro / WooCommerce</li>
+            <li>ACF / Custom Post Types</li>
+            <li>WP Rocket / LiteSpeed Cache</li>
+            <li>Rank Math / Yoast SEO</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <h3>Infrastructure & Tools</h3>
+          <ul role="list">
+            <li>Vercel / Netlify / Railway / Render</li>
+            <li>Git / GitHub / GitLab / CI/CD</li>
+            <li>Docker (basic) / Linux (comfortable)</li>
+            <li>Sentry / PostHog / Cloudflare</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <h3>Payments & APIs</h3>
+          <ul role="list">
+            <li>Stripe (Subscriptions, Connect, Checkout)</li>
+            <li>PayPal (Checkout, Subscriptions, Marketplaces)</li>
+            <li>REST / GraphQL / Webhooks</li>
+            <li>Resend / SendGrid / Algolia</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <h3>Productivity</h3>
+          <ul role="list">
+            <li>VS Code / Cursor / GitHub Copilot</li>
+            <li>Linear / Notion / Loom</li>
+            <li>Figma (read/inspect) / Chrome DevTools</li>
+            <li>Raycast / Warp / TablePlus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section class="section" aria-labelledby="experience-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="experience-title">Experience Highlights</h2>
+        <p>Selected projects and roles from the last 7 years.</p>
+      </header>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">[REPLACE: 2022–Present]</div>
+            <h3>Freelance Web Developer (Full-Time)</h3>
+            <p>Serving international clients directly and via Fiverr Pro. React/Node.js bug fixes, WordPress speed optimization, custom WordPress builds, full-stack MVPs. 50+ projects delivered.</p>
+            <ul class="timeline-tech" role="list">
+              <li>React</li>
+              <li>Node.js</li>
+              <li>WordPress</li>
+              <li>Stripe</li>
+              <li>TypeScript</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">[REPLACE: 2019–2022]</div>
+            <h3>Senior WordPress Developer — [REPLACE: Agency/Company]</h3>
+            <p>Built and maintained 30+ WordPress/WooCommerce sites. Led performance optimization initiatives achieving 90+ PageSpeed scores. Mentored junior developers.</p>
+            <ul class="timeline-tech" role="list">
+              <li>WordPress</li>
+              <li>WooCommerce</li>
+              <li>Elementor</li>
+              <li>PHP</li>
+              <li>MySQL</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">[REPLACE: 2017–2019]</div>
+            <h3>Full-Stack Developer — [REPLACE: Company]</h3>
+            <p>Developed React/Node.js applications for SaaS products. Implemented payment integrations, real-time features, and automated testing pipelines.</p>
+            <ul class="timeline-tech" role="list">
+              <li>React</li>
+              <li>Node.js</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+              <li>Docker</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Communication & Availability -->
+  <section class="section" style="background: var(--color-bg-muted);" aria-labelledby="comm-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="comm-title">Communication & Availability</h2>
+        <p>Clear expectations make for smooth projects.</p>
+      </header>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>How We Communicate</h3>
+          <ul role="list">
+            <li><strong>Primary:</strong> Email (<a href="mailto:[REPLACE: contact@email.com]">[REPLACE: contact@email.com]</a>)</li>
+            <li><strong>Async updates:</strong> Loom videos, Notion, or email summaries</li>
+            <li><strong>Calls:</strong> 15–30 min scoping calls (Google Meet/Zoom) — scheduled in advance</li>
+            <li><strong>No Slack/Discord retainers</strong> — I work async-first for deep focus</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Working Hours & Time Zone</h3>
+          <p><strong>Time Zone:</strong> Bangladesh Standard Time (UTC+6)</p>
+          <p><strong>Typical Availability:</strong> [REPLACE: e.g., Monday–Friday, 9:00 AM – 6:00 PM BST (UTC+6)]</p>
+          <p><strong>Overlap Windows:</strong></p>
+          <ul role="list">
+            <li>US East Coast: Early morning (6–9 AM EST = 4–7 PM BST)</li>
+            <li>US West Coast: Late evening (not ideal for calls)</li>
+            <li>UK/EU: Afternoon (9 AM–1 PM GMT = 3–7 PM BST)</li>
+            <li>Australia: Evening (good overlap)</li>
+          </ul>
+          <p><strong>Response Time:</strong> Within 24 hours on weekdays. Weekends for emergencies only (by prior agreement).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" style="background: var(--color-text); color: var(--color-bg);" aria-labelledby="cta-title">
+    <div class="container text-center">
+      <h2 id="cta-title" style="color: var(--color-bg);">Want to Work Together?</h2>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto var(--space-8);">
+        I'm selective about projects so I can give each one proper attention. Tell me what you're building — if it's a fit, we'll move fast.
+      </p>
+      <div class="flex gap-4 justify-center flex-wrap">
+        <a href="/contact/" class="btn btn-lg" style="background: var(--color-accent); color: var(--color-bg);">Start a Project</a>
+        <a href="https://www.fiverr.com/roysnehasish" class="btn btn-lg btn-outline" target="_blank" rel="noopener noreferrer" style="border-color: var(--color-accent); color: var(--color-accent);">Hire on Fiverr</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .about-main h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .about-main p {
+    margin-bottom: var(--space-4);
+  }
+
+  .values-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0;
+  }
+
+  .values-list li {
+    padding: var(--space-4);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-3);
+    line-height: var(--leading-relaxed);
+  }
+
+  .values-list strong {
+    color: var(--color-text);
+  }
+
+  .profile-card {
+    text-align: center;
+    padding: var(--space-8);
+  }
+
+  .profile-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--space-4);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    background: var(--color-accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-theme="dark"] .profile-image {
+    background: var(--color-accent-light-dark);
+  }
+
+  .profile-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .initials {
+    font-size: var(--text-4xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-accent);
+  }
+
+  [data-theme="dark"] .initials {
+    color: var(--color-accent-dark);
+  }
+
+  .profile-title {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .profile-location {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+    margin-bottom: var(--space-4);
+  }
+
+  .profile-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .stats-card {
+    margin-top: var(--space-6);
+  }
+
+  .stats-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  .stats-list dt {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  .stats-list dd {
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  /* Tools Grid */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  @media (max-width: 768px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tool-category {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+
+  .tool-category h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+  }
+
+  .tool-category ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tool-category li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tool-category li:last-child {
+    border-bottom: none;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: var(--space-6);
+    max-width: 800px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: var(--space-10);
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -var(--space-6);
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-accent);
+    border: 3px solid var(--color-bg);
+    border-radius: var(--radius-full);
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+
+  .timeline-date {
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-1);
+  }
+
+  .timeline-content h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .timeline-content p {
+    margin-bottom: var(--space-3);
+  }
+
+  .timeline-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .timeline-tech li {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-bg-muted);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+  }
+
+  [data-theme="dark"] .timeline-tech li {
+    background: var(--color-bg-muted-dark);
+  }
+</style>

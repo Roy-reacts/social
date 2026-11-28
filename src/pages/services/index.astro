@@ -1,0 +1,760 @@
+---
+// Services Page
+import Layout from '../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = 'Services & Pricing | Roy Snehasish';
+const description = 'Transparent pricing for React/Node.js bug fixes, WordPress fixes & speed optimization, custom WordPress websites (Elementor/WooCommerce), and full-stack web app MVPs. Fixed-price quotes, clear timelines.';
+
+const jsonLd = [
+  {
+    '@type': 'ItemList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        item: {
+          '@type': 'Service',
+          '@id': `${siteUrl}/services/#bug-fixes`,
+          name: 'React, Node.js & JavaScript Bug Fixes',
+          description: 'Debug and fix crashes, logic errors, performance issues, and broken features in React, Node.js, and JavaScript applications.',
+          provider: { '@id': `${siteUrl}#person` },
+          serviceType: 'Software Bug Fixing',
+          areaServed: { '@type': 'World' },
+          offers: {
+            '@type': 'Offer',
+            name: 'Bug Fix Package',
+            priceCurrency: 'USD',
+            price: '[REPLACE: price]',
+            availability: 'https://schema.org/InStock'
+          }
+        }
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        item: {
+          '@type': 'Service',
+          '@id': `${siteUrl}/services/#wordpress-fixes`,
+          name: 'WordPress Fixes & Speed Optimization',
+          description: 'Resolve white screens, plugin conflicts, critical errors, and slow load times. Core Web Vitals optimization included.',
+          provider: { '@id': `${siteUrl}#person` },
+          serviceType: 'WordPress Maintenance & Optimization',
+          areaServed: { '@type': 'World' },
+          offers: {
+            '@type': 'Offer',
+            name: 'WordPress Fix Package',
+            priceCurrency: 'USD',
+            price: '[REPLACE: price]',
+            availability: 'https://schema.org/InStock'
+          }
+        }
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        item: {
+          '@type': 'Service',
+          '@id': `${siteUrl}/services/#custom-wordpress`,
+          name: 'Custom WordPress Websites',
+          description: 'Build professional, maintainable WordPress sites with Elementor Pro, WooCommerce stores, and custom functionality.',
+          provider: { '@id': `${siteUrl}#person` },
+          serviceType: 'WordPress Development',
+          areaServed: { '@type': 'World' },
+          offers: {
+            '@type': 'Offer',
+            name: 'Custom WordPress Package',
+            priceCurrency: 'USD',
+            price: '[REPLACE: price]',
+            availability: 'https://schema.org/InStock'
+          }
+        }
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        item: {
+          '@type': 'Service',
+          '@id': `${siteUrl}/services/#fullstack-mvp`,
+          name: 'Full-Stack Web App MVPs',
+          description: 'End-to-end MVPs: authentication, database, REST/GraphQL APIs, Stripe/PayPal payments, third-party integrations.',
+          provider: { '@id': `${siteUrl}#person` },
+          serviceType: 'Custom Software Development',
+          areaServed: { '@type': 'World' },
+          offers: {
+            '@type': 'Offer',
+            name: 'Full-Stack MVP Package',
+            priceCurrency: 'USD',
+            price: '[REPLACE: price]',
+            availability: 'https://schema.org/InStock'
+          }
+        }
+      }
+    ]
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="services"
+  canonicalPath="/services/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/services/","name":"Services"}}]}'>
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Services</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Services & Pricing</h1>
+      <p class="page-description">Four focused services. Fixed prices. Clear timelines. No hourly surprises.</p>
+    </div>
+  </section>
+
+  <!-- Service 1: Bug Fixes -->
+  <section id="bug-fixes" class="section service-detail" aria-labelledby="bug-fixes-title">
+    <div class="container">
+      <div class="service-detail-grid">
+        <div class="service-main">
+          <header class="service-header">
+            <span class="badge service-badge">Most Popular</span>
+            <h2 id="bug-fixes-title">Bug Fixes — React, Node.js & JavaScript</h2>
+            <p class="service-lead">Your app is broken. I find the root cause and fix it — fast.</p>
+          </header>
+
+          <div class="service-for">
+            <h3>Who this is for</h3>
+            <ul role="list">
+              <li>Startups with a React/Node.js app throwing errors in production</li>
+              <li>Agencies needing a senior dev to unblock their team</li>
+              <li>Founders with a MVP that has critical bugs before launch</li>
+              <li>Anyone with a JavaScript codebase that "just stopped working"</li>
+            </ul>
+          </div>
+
+          <div class="service-includes">
+            <h3>What's included</h3>
+            <ul role="list">
+              <li>Root cause analysis with written summary</li>
+              <li>Fix for the reported bug(s) with tests where applicable</li>
+              <li>Code review of related areas to prevent regressions</li>
+              <li>Deployment verification (your server or Vercel/Netlify/Heroku)</li>
+              <li>14 days of post-fix support included</li>
+            </ul>
+          </div>
+
+          <div class="service-pricing">
+            <h3>Pricing & Timeline</h3>
+            <div class="pricing-cards">
+              <article class="pricing-card">
+                <h4>Single Bug Fix</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>One isolated bug</li>
+                  <li>1–2 business days</li>
+                  <li>Includes root cause report</li>
+                </ul>
+              </article>
+              <article class="pricing-card featured">
+                <h4>Bug Sprint</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Up to 5 related bugs</li>
+                  <li>3–5 business days</li>
+                  <li>Priority scheduling</li>
+                </ul>
+              </article>
+              <article class="pricing-card">
+                <h4>Retainer (Monthly)</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span>/mo</div>
+                <ul role="list">
+                  <li>Ongoing bug fixes</li>
+                  <li>Guaranteed response < 24h</li>
+                  <li>Proactive monitoring optional</li>
+                </ul>
+              </article>
+            </div>
+            <p class="pricing-note">Exact price depends on codebase complexity and urgency. <a href="/contact/">Get a fixed quote →</a></p>
+          </div>
+        </div>
+
+        <aside class="service-sidebar">
+          <div class="card service-summary">
+            <h3>Quick Summary</h3>
+            <dl>
+              <dt>Best for</dt>
+              <dd>Production bugs, crashes, logic errors, performance issues</dd>
+              <dt>Tech stack</dt>
+              <dd>React, Next.js, Node.js, Express, TypeScript, JavaScript, Vite, Jest, Vitest</dd>
+              <dt>Typical delivery</dt>
+              <dd>1–3 business days</dd>
+              <dt>Starting from</dt>
+              <dd>$[REPLACE: price]</dd>
+              <dt>Includes</dt>
+              <dd>Root cause report, fix, testing, 14-day support</dd>
+            </dl>
+            <a href="/contact/" class="btn btn-primary btn-block mt-6">Request a Fix</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 2: WordPress Fixes -->
+  <section id="wordpress-fixes" class="section service-detail" style="background: var(--color-bg-muted);" aria-labelledby="wp-fixes-title">
+    <div class="container">
+      <div class="service-detail-grid">
+        <div class="service-main">
+          <header class="service-header">
+            <h2 id="wp-fixes-title">WordPress Fixes & Speed Optimization</h2>
+            <p class="service-lead">White screen? Plugin conflict? Core Web Vitals failing? I fix the foundation.</p>
+          </header>
+
+          <div class="service-for">
+            <h3>Who this is for</h3>
+            <ul role="list">
+              <li>Business owners with a broken WordPress site losing customers</li>
+              <li>Agencies needing WordPress expertise for client projects</li>
+              <li>E-commerce stores with slow WooCommerce checkout</li>
+              <li>Sites hit by "Critical Error" or "White Screen of Death"</li>
+            </ul>
+          </div>
+
+          <div class="service-includes">
+            <h3>What's included</h3>
+            <ul role="list">
+              <li>Critical error resolution (WSOD, PHP fatals, DB connection)</li>
+              <li>Plugin & theme conflict diagnosis & resolution</li>
+              <li>Database cleanup, orphan removal, query optimization</li>
+              <li>Core Web Vitals optimization (LCP, CLS, INP) — target 90+ PageSpeed</li>
+              <li>Caching setup (WP Rocket, LiteSpeed, or server-level)</li>
+              <li>Image optimization & CDN configuration</li>
+              <li>Security hardening & malware cleanup if needed</li>
+              <li>14 days of post-fix support included</li>
+            </ul>
+          </div>
+
+          <div class="service-pricing">
+            <h3>Pricing & Timeline</h3>
+            <div class="pricing-cards">
+              <article class="pricing-card">
+                <h4>Emergency Fix</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Critical error / WSOD</li>
+                  <li>Same-day / next-day</li>
+                  <li>Includes basic hardening</li>
+                </ul>
+              </article>
+              <article class="pricing-card featured">
+                <h4>Speed Optimization</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Full Core Web Vitals audit</li>
+                  <li>2–3 business days</li>
+                  <li>PageSpeed 90+ target</li>
+                </ul>
+              </article>
+              <article class="pricing-card">
+                <h4>Monthly Care Plan</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span>/mo</div>
+                <ul role="list">
+                  <li>Updates, backups, monitoring</li>
+                  <li>Priority emergency support</li>
+                  <li>Quarterly speed audits</li>
+                </ul>
+              </article>
+            </div>
+            <p class="pricing-note">Exact price depends on site complexity and current state. <a href="/contact/">Get a fixed quote →</a></p>
+          </div>
+        </div>
+
+        <aside class="service-sidebar">
+          <div class="card service-summary">
+            <h3>Quick Summary</h3>
+            <dl>
+              <dt>Best for</dt>
+              <dd>Critical errors, plugin conflicts, slow load times, Core Web Vitals</dd>
+              <dt>Tech stack</dt>
+              <dd>WordPress, Elementor, WooCommerce, WP Rocket, LiteSpeed, Cloudflare, PHP, MySQL</dd>
+              <dt>Typical delivery</dt>
+              <dd>1–3 business days</dd>
+              <dt>Starting from</dt>
+              <dd>$[REPLACE: price]</dd>
+              <dt>Includes</dt>
+              <dd>Fix, optimization, security check, 14-day support</dd>
+            </dl>
+            <a href="/contact/" class="btn btn-primary btn-block mt-6">Request a Fix</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 3: Custom WordPress -->
+  <section id="custom-wordpress" class="section service-detail" aria-labelledby="custom-wp-title">
+    <div class="container">
+      <div class="service-detail-grid">
+        <div class="service-main">
+          <header class="service-header">
+            <h2 id="custom-wp-title">Custom WordPress Websites</h2>
+            <p class="service-lead">Professional sites built with Elementor Pro & WooCommerce — maintainable, fast, yours to own.</p>
+          </header>
+
+          <div class="service-for">
+            <h3>Who this is for</h3>
+            <ul role="list">
+              <li>Small businesses needing a professional marketing website</li>
+              <li>E-commerce brands launching a WooCommerce store</li>
+              <li>Agencies outsourcing WordPress builds to a specialist</li>
+              <li>Anyone moving off Wix/Squarespace to own their platform</li>
+            </ul>
+          </div>
+
+          <div class="service-includes">
+            <h3>What's included</h3>
+            <ul role="list">
+              <li>Custom design implementation (your Figma/design or I recommend a template)</li>
+              <li>Elementor Pro build — no theme lock-in, easy to edit</li>
+              <li>WooCommerce setup: products, payments (Stripe/PayPal), shipping, tax, emails</li>
+              <li>Custom post types & fields (ACF) for team, case studies, services, etc.</li>
+              <li>SEO foundation: schema, meta, sitemap, robots.txt, OG tags</li>
+              <li>Performance: caching, image optimization, Core Web Vitals 90+</li>
+              <li>Security hardening, backups, staging environment</li>
+              <li>Content migration from old site (if applicable)</li>
+              <li>Training video for your team + 30 days support</li>
+            </ul>
+          </div>
+
+          <div class="service-pricing">
+            <h3>Pricing & Timeline</h3>
+            <div class="pricing-cards">
+              <article class="pricing-card">
+                <h4>Business Site (5–10 pages)</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Home, About, Services, Contact + blog</li>
+                  <li>2–3 weeks</li>
+                  <li>Elementor Pro included</li>
+                </ul>
+              </article>
+              <article class="pricing-card featured">
+                <h4>WooCommerce Store</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Up to 50 products, payments, shipping</li>
+                  <li>3–4 weeks</li>
+                  <li>Stripe/PayPal configured</li>
+                </ul>
+              </article>
+              <article class="pricing-card">
+                <h4>Complex / Custom</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Membership, LMS, multi-vendor, etc.</li>
+                  <li>4–8 weeks</li>
+                  <li>Custom ACF blocks, APIs</li>
+                </ul>
+              </article>
+            </div>
+            <p class="pricing-note">Hosting, domain, and premium plugin licenses not included. <a href="/contact/">Get a fixed quote →</a></p>
+          </div>
+        </div>
+
+        <aside class="service-sidebar">
+          <div class="card service-summary">
+            <h3>Quick Summary</h3>
+            <dl>
+              <dt>Best for</dt>
+              <dd>Business sites, WooCommerce stores, custom functionality</dd>
+              <dt>Tech stack</dt>
+              <dd>WordPress, Elementor Pro, WooCommerce, ACF, Rank Math/Yoast, WP Rocket</dd>
+              <dt>Typical delivery</dt>
+              <dd>2–4 weeks</dd>
+              <dt>Starting from</dt>
+              <dd>$[REPLACE: price]</dd>
+              <dt>Includes</dt>
+              <dd>Design build, SEO, performance, training, 30-day support</dd>
+            </dl>
+            <a href="/contact/" class="btn btn-primary btn-block mt-6">Start a Project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 4: Full-Stack MVPs -->
+  <section id="fullstack-mvp" class="section service-detail" style="background: var(--color-bg-muted);" aria-labelledby="mvp-title">
+    <div class="container">
+      <div class="service-detail-grid">
+        <div class="service-main">
+          <header class="service-header">
+            <h2 id="mvp-title">Full-Stack Web App MVPs</h2>
+            <p class="service-lead">From idea to deployed product. React + Node.js + Database + Payments + APIs.</p>
+          </header>
+
+          <div class="service-for">
+            <h3>Who this is for</h3>
+            <ul role="list">
+              <li>Founders validating a SaaS idea before raising</li>
+              <li>Businesses needing internal tools / dashboards / portals</li>
+              <li>Agencies outsourcing complex React/Node.js builds</li>
+              <li>Anyone with a Figma design ready for development</li>
+            </ul>
+          </div>
+
+          <div class="service-includes">
+            <h3>What's included</h3>
+            <ul role="list">
+              <li>React/Next.js frontend (TypeScript, Tailwind, shadcn/ui)</li>
+              <li>Node.js/Express or Next.js API routes backend</li>
+              <li>PostgreSQL (Supabase/Neon/RDS) or MongoDB (Atlas)</li>
+              <li>Authentication: JWT, OAuth (Google/GitHub), magic links</li>
+              <li>Database schema, migrations (Prisma/Drizzle/Mongoose)</li>
+              <li>REST API or GraphQL (tRPC/Apollo)</li>
+              <li>Stripe Subscriptions/Checkout + PayPal + webhooks</li>
+              <li>Third-party APIs: email (Resend/SendGrid), file upload (S3/R2), search (Algolia/Meilisearch)</li>
+              <li>Deployment: Vercel + Railway/Render/Fly.io + CI/CD</li>
+              <li>Environment config, error tracking (Sentry), basic analytics</li>
+              <li>30 days post-launch support included</li>
+            </ul>
+          </div>
+
+          <div class="service-pricing">
+            <h3>Pricing & Timeline</h3>
+            <div class="pricing-cards">
+              <article class="pricing-card">
+                <h4>SaaS Starter</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Auth, dashboard, settings, billing</li>
+                  <li>4–6 weeks</li>
+                  <li>Stripe Subscriptions included</li>
+                </ul>
+              </article>
+              <article class="pricing-card featured">
+                <h4>Marketplace / Two-Sided</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>User roles, messaging, payments split</li>
+                  <li>6–8 weeks</li>
+                  <li>Stripe Connect / PayPal Marketplaces</li>
+                </ul>
+              </article>
+              <article class="pricing-card">
+                <h4>Internal Tool / Portal</h4>
+                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <ul role="list">
+                  <li>Admin panel, RBAC, reports, exports</li>
+                  <li>4–6 weeks</li>
+                  <li>Self-hosted or cloud</li>
+                </ul>
+              </article>
+            </div>
+            <p class="pricing-note">Add-ons: Stripe/PayPal setup ($[REPLACE: price]), custom API integrations ($[REPLACE: price] each). <a href="/contact/">Get a fixed quote →</a></p>
+          </div>
+        </div>
+
+        <aside class="service-sidebar">
+          <div class="card service-summary">
+            <h3>Quick Summary</h3>
+            <dl>
+              <dt>Best for</dt>
+              <dd>SaaS MVPs, marketplaces, internal tools, dashboards, portals</dd>
+              <dt>Tech stack</dt>
+              <dd>React/Next.js, TypeScript, Node.js, PostgreSQL/MongoDB, Prisma, Stripe, Vercel</dd>
+              <dt>Typical delivery</dt>
+              <dd>4–8 weeks</dd>
+              <dt>Starting from</dt>
+              <dd>$[REPLACE: price]</dd>
+              <dt>Includes</dt>
+              <dd>Full stack, auth, payments, deployment, 30-day support</dd>
+            </dl>
+            <a href="/contact/" class="btn btn-primary btn-block mt-6">Start a Project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-ons -->
+  <section class="section" aria-labelledby="addons-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="addons-title">Available Add-ons</h2>
+        <p>Optional enhancements for any service.</p>
+      </header>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Stripe Integration</h3>
+          <p>Subscriptions, one-time payments, Checkout portal, webhooks, tax, invoices.</p>
+          <div class="addon-price">+ $[REPLACE: price]</div>
+        </article>
+        <article class="card">
+          <h3>PayPal Integration</h3>
+          <p>PayPal Checkout, Subscriptions, Marketplaces (for two-sided platforms).</p>
+          <div class="addon-price">+ $[REPLACE: price]</div>
+        </article>
+        <article class="card">
+          <h3>Custom API Integration</h3>
+          <p>Any REST/GraphQL API: CRMs, ERPs, shipping, accounting, AI services.</p>
+          <div class="addon-price">+ $[REPLACE: price] each</div>
+        </article>
+        <article class="card">
+          <h3>Advanced SEO Setup</h3>
+          <p>Schema markup, programmatic SEO, internationalization, Core Web Vitals monitoring.</p>
+          <div class="addon-price">+ $[REPLACE: price]</div>
+        </article>
+        <article class="card">
+          <h3>Accessibility Audit (WCAG 2.1 AA)</h3>
+          <p>Automated + manual testing, remediation, VPAT generation.</p>
+          <div class="addon-price">+ $[REPLACE: price]</div>
+        </article>
+        <article class="card">
+          <h3>Ongoing Maintenance Retainer</h3>
+          <dd>Monthly updates, monitoring, priority support, quarterly reviews.</p>
+          <div class="addon-price">From $[REPLACE: price]/mo</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" style="background: var(--color-text); color: var(--color-bg);" aria-labelledby="cta-title">
+    <div class="container text-center">
+      <h2 id="cta-title" style="color: var(--color-bg);">Not Sure Which Service Fits?</h2>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto var(--space-8);">
+        Tell me what you're working on. I'll recommend the right approach and give you a fixed-price quote — no obligation.
+      </p>
+      <a href="/contact/" class="btn btn-lg" style="background: var(--color-accent); color: var(--color-bg);">Get a Quote</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: var(--space-16) 0 var(--space-8);
+    text-align: center;
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-accent);
+  }
+
+  .breadcrumb li[aria-current="page"] {
+    color: var(--color-text);
+  }
+
+  .page-hero h1 {
+    margin-bottom: var(--space-3);
+  }
+
+  .page-description {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .service-detail {
+    padding: var(--space-20) 0;
+  }
+
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .service-detail-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-sidebar {
+      position: sticky;
+      top: var(--space-8);
+    }
+  }
+
+  .service-badge {
+    margin-bottom: var(--space-3);
+  }
+
+  .service-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .service-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-top: var(--space-3);
+  }
+
+  .service-main h3 {
+    font-size: var(--text-lg);
+    margin: var(--space-8) 0 var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .service-main h3:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .service-main ul {
+    padding-left: var(--space-5);
+  }
+
+  .service-main li {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+
+  .service-pricing {
+    margin-top: var(--space-8);
+  }
+
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+  }
+
+  @media (max-width: 768px) {
+    .pricing-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pricing-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .pricing-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pricing-card h4 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-3);
+  }
+
+  .price {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+  }
+
+  .amount {
+    color: var(--color-accent);
+  }
+
+  .pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .pricing-card li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .pricing-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: var(--weight-bold);
+  }
+
+  .pricing-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+    text-align: center;
+  }
+
+  .service-summary {
+    position: sticky;
+    top: var(--space-8);
+  }
+
+  .service-summary h3 {
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service-summary dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .service-summary dt {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  .service-summary dd {
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .addon-price {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-accent);
+    margin-top: var(--space-4);
+  }
+</style>

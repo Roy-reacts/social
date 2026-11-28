@@ -1,0 +1,393 @@
+---
+// Example Case Study Template — COPY THIS FOLDER AND RENAME FOR EACH PROJECT
+// Delete this file after creating your real case studies
+
+import Layout from '../../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = '[REPLACE: Project Name] | Case Study | Roy Snehasish';
+const description = '[REPLACE: One-sentence summary of problem + result — under 160 chars]';
+
+const jsonLd = [{
+  '@type': 'CaseStudy',
+  '@id': `${siteUrl}/work/example-case-study/`,
+  name: '[REPLACE: Project Name]',
+  description: '[REPLACE: Full description of the project, problem, solution, and results]',
+  image: `${siteUrl}/images/work/example-case-study.jpg`,
+  datePublished: '[REPLACE: YYYY-MM-DD]',
+  dateModified: '[REPLACE: YYYY-MM-DD]',
+  author: { '@id': `${siteUrl}#person` },
+  publisher: { '@id': `${siteUrl}#person` },
+  mainEntityOfPage: { '@id': `${siteUrl}/work/example-case-study/` },
+  about: {
+    '@type': 'Service',
+    serviceType: '[REPLACE: Bug Fix / WordPress Fix / Custom WordPress / Full-Stack MVP]'
+  },
+  workPerformed: [
+    '[REPLACE: Specific task 1]',
+    '[REPLACE: Specific task 2]',
+    '[REPLACE: Specific task 3]'
+  ],
+  result: {
+    '@type': 'QuantitativeValue',
+    name: '[REPLACE: Metric name, e.g., PageSpeed Score]',
+    value: [REPLACE: number],
+    unitText: '[REPLACE: unit, e.g., points]'
+  }
+}];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="work"
+  canonicalPath="/work/example-case-study/"
+  jsonLd={jsonLd}
+  ogImage="/images/work/example-case-study.jpg"
+  ogType="article"
+  publishedTime="[REPLACE: YYYY-MM-DD]"
+  modifiedTime="[REPLACE: YYYY-MM-DD]"
+  section="[REPLACE: Category]"
+  tags={['[REPLACE: tag1]', '[REPLACE: tag2]', '[REPLACE: tag3]']}
+>
+  <article class="blog-post">
+    <header class="post-header">
+      <span class="badge post-category">[REPLACE: Service Category]</span>
+      <h1>[REPLACE: Project Name]</h1>
+      <p class="post-lead">[REPLACE: 2-3 sentence hook — what was the problem, what did you do, what was the result?]</p>
+      <div class="post-meta-full">
+        <time datetime="[REPLACE: YYYY-MM-DD]">[REPLACE: Month DD, YYYY]</time>
+        <span class="post-read-time">[REPLACE: X min read]</span>
+      </div>
+    </header>
+
+    <div class="post-toc">
+      <h3>In This Case Study</h3>
+      <nav>
+        <ul>
+          <li><a href="#the-problem">The Problem</a></li>
+          <li><a href="#the-solution">The Solution</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section id="the-problem">
+      <h2>The Problem</h2>
+      <p>[REPLACE: What was broken? What was the business impact? Be specific. Include error messages, user complaints, revenue loss, etc.]</p>
+
+      <h3>Context</h3>
+      <ul>
+        <li><strong>Client:</strong> [REPLACE: Industry/type, e.g., "SaaS startup in fintech" or "E-commerce brand"]</li>
+        <li><strong>Platform:</strong> [REPLACE: e.g., "React/Node.js app on Vercel + Railway"]</li>
+        <li><strong>Issue:</strong> [REPLACE: e.g., "Checkout failing intermittently with 500 errors"]</li>
+        <li><strong>Impact:</strong> [REPLACE: e.g., "~15% of transactions failing, $X/month lost revenue"]</li>
+      </ul>
+    </section>
+
+    <section id="the-solution">
+      <h2>The Solution</h2>
+      <p>[REPLACE: What did you do? Technical approach, key decisions, why you chose this path.]</p>
+
+      <h3>Key Technical Decisions</h3>
+      <ul>
+        <li>[REPLACE: Decision 1 — e.g., "Used React Query for server state to eliminate stale data bugs"]</li>
+        <li>[REPLACE: Decision 2 — e.g., "Implemented idempotency keys for payment retries"]</li>
+        <li>[REPLACE: Decision 3 — e.g., "Added structured logging with correlation IDs for debugging"]</li>
+      </ul>
+
+      <h3>Process</h3>
+      <ol>
+        <li>[REPLACE: Step 1 — e.g., "Reproduced issue locally using anonymized production data"]</li>
+        <li>[REPLACE: Step 2 — e.g., "Identified race condition in webhook handler"]</li>
+        <li>[REPLACE: Step 3 — e.g., "Implemented fix with comprehensive test coverage"]</li>
+        <li>[REPLACE: Step 4 — e.g., "Deployed to staging, validated with load testing"]</li>
+        <li>[REPLACE: Step 5 — e.g., "Deployed to production with feature flag, monitored for 48h"]</li>
+      </ol>
+    </section>
+
+    <section id="tech-stack">
+      <h2>Tech Stack</h2>
+      <div class="tech-grid">
+        <div>
+          <h3>Frontend</h3>
+          <ul>
+            <li>[REPLACE: e.g., React 18, TypeScript, Tailwind CSS]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Backend</h3>
+          <ul>
+            <li>[REPLACE: e.g., Node.js 20, Express, TypeScript]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Database</h3>
+          <ul>
+            <li>[REPLACE: e.g., PostgreSQL (Supabase), Prisma ORM]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Infrastructure</h3>
+          <ul>
+            <li>[REPLACE: e.g., Vercel, Railway, Cloudflare]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Payments & APIs</h3>
+          <ul>
+            <li>[REPLACE: e.g., Stripe, Stripe Connect, Resend]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul>
+            <li>[REPLACE: e.g., GitHub Actions, Sentry, PostHog]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>[REPLACE: Quantifiable outcomes. Use numbers wherever possible.]</p>
+
+      <div class="results-grid">
+        <div class="result-card">
+          <span class="result-number">[REPLACE: e.g., 0]</span>
+          <span class="result-label">Critical bugs post-launch</span>
+        </div>
+        <div class="result-card">
+          <span class="result-number">[REPLACE: e.g., 99.9%]</span>
+          <span class="result-label">Uptime (30 days)</span>
+        </div>
+        <div class="result-card">
+          <span class="result-number">[REPLACE: e.g., 40%]</span>
+          <span class="result-label">Faster API response (p95)</span>
+        </div>
+        <div class="result-card">
+          <span class="result-number">[REPLACE: e.g., $0]</span>
+          <span class="result-label">Revenue lost to checkout errors</span>
+        </div>
+      </div>
+
+      <h3>Client Feedback</h3>
+      <blockquote>
+        <p>"[REPLACE: Real client quote — only if you have permission to publish it]"</p>
+        <footer>— [REPLACE: Client name/role, e.g., "CTO, FinTech Startup"]</footer>
+      </blockquote>
+    </section>
+
+    <footer class="post-footer">
+      <hr />
+      <p><strong>Facing a similar challenge?</strong> <a href="/contact/">Let's talk</a> — I'll give you an honest assessment and a fixed-price quote.</p>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .blog-post {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .post-header {
+    text-align: center;
+    margin-bottom: var(--space-10);
+  }
+
+  .post-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: var(--space-4) auto 0;
+  }
+
+  .post-meta-full {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+
+  .post-toc {
+    background: var(--color-bg-muted);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-10);
+  }
+
+  .post-toc h3 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+  }
+
+  .post-toc nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .post-toc a {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .post-toc a:hover {
+    color: var(--color-accent);
+  }
+
+  .blog-post h2 {
+    margin: var(--space-12) 0 var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .blog-post h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .blog-post h3 {
+    margin: var(--space-8) 0 var(--space-3);
+  }
+
+  .blog-post ul,
+  .blog-post ol {
+    padding-left: var(--space-5);
+    margin: var(--space-4) 0;
+  }
+
+  .blog-post li {
+    margin-bottom: var(--space-2);
+  }
+
+  .blog-post pre {
+    background: #1A1A2E;
+    color: #E2E1DC;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: var(--space-6) 0;
+  }
+
+  .blog-post code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .blog-post pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .blog-post blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-4);
+    margin: var(--space-8) 0;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  .blog-post blockquote footer {
+    margin-top: var(--space-2);
+    font-style: normal;
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin: var(--space-6) 0;
+  }
+
+  @media (max-width: 768px) {
+    .tech-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tech-grid h3 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+  }
+
+  .tech-grid ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tech-grid li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tech-grid li:last-child {
+    border-bottom: none;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin: var(--space-8) 0;
+  }
+
+  @media (max-width: 640px) {
+    .results-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .result-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+  }
+
+  .result-number {
+    display: block;
+    font-size: var(--text-4xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+  }
+
+  .result-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .post-footer {
+    margin-top: var(--space-16);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .post-footer a {
+    font-weight: var(--weight-semibold);
+  }
+</style>

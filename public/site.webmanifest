@@ -1,0 +1,27 @@
+{
+  "name": "Roy Snehasish — Freelance Web Developer",
+  "short_name": "Roy Snehasish",
+  "description": "React, Node.js & WordPress freelance web developer. Bug fixes, speed optimization, custom sites, full-stack MVPs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF9",
+  "theme_color": "#B8860B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "developer", "technology"],
+  "lang": "en",
+  "dir": "ltr"
+}

@@ -1,0 +1,473 @@
+---
+// Contact Page with Netlify Forms
+import Layout from '../../layouts/Layout.astro';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const title = 'Contact Me | Roy Snehasish';
+const description = 'Get in touch for a fixed-price quote on React/Node.js bug fixes, WordPress optimization, custom WordPress sites, or full-stack MVP development. I reply within 24 hours.';
+
+const jsonLd = [
+  {
+    '@type': 'ContactPage',
+    '@id': `${siteUrl}/contact/#page`,
+    name: 'Contact Roy Snehasish',
+    description: 'Contact form for freelance web development services.',
+    author: { '@id': `${siteUrl}#person` },
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${siteUrl}#person`,
+      name: 'Roy Snehasish',
+      email: '[REPLACE: contact@email.com]',
+      url: siteUrl
+    }
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="contact"
+  canonicalPath="/contact/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/contact/","name":"Contact"}}]}'>
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Contact</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Let's Work Together</h1>
+      <p class="page-description">Tell me what you're building or what's broken. I'll reply within 24 hours on weekdays with an honest assessment and next steps.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper">
+          <h2 id="contact-title">Project Details</h2>
+          <p class="form-intro">The more context you give me, the faster I can give you a clear quote.</p>
+
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            class="contact-form"
+            novalidate
+            aria-label="Contact form"
+          >
+            <!-- Honeypot field -->
+            <input type="hidden" name="form-name" value="contact" />
+            <div class="form-group" aria-hidden="true" style="display: none;">
+              <label for="bot-field" class="visually-hidden">Don't fill this out if you're human</label>
+              <input type="text" id="bot-field" name="bot-field" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="label">Name <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="input"
+                  required
+                  autocomplete="name"
+                  aria-required="true"
+                  placeholder="Your name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="label">Email <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="input"
+                  required
+                  autocomplete="email"
+                  aria-required="true"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="project-type" class="label">What do you need? <span class="required" aria-hidden="true">*</span></label>
+              <select id="project-type" name="project-type" class="select" required aria-required="true">
+                <option value="">Select a service...</option>
+                <option value="bug-fixes">Bug Fixes — React, Node.js, JavaScript</option>
+                <option value="wordpress-fixes">WordPress Fixes & Speed Optimization</option>
+                <option value="custom-wordpress">Custom WordPress Website (Elementor/WooCommerce)</option>
+                <option value="fullstack-mvp">Full-Stack Web App MVP</option>
+                <option value="other">Something Else / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="description" class="label">What's broken or what do you want built? <span class="required" aria-hidden="true">*</span></label>
+              <textarea
+                id="description"
+                name="description"
+                class="textarea"
+                required
+                aria-required="true"
+                rows="5"
+                placeholder="Describe the problem or project. Include error messages, steps to reproduce, or a rough feature list."
+              ></textarea>
+              <span class="helper-text">Be specific — screenshots, error logs, and URLs help me assess faster.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="url" class="label">Link to Site / Repo (if applicable)</label>
+                <input
+                  type="url"
+                  id="url"
+                  name="url"
+                  class="input"
+                  autocomplete="url"
+                  placeholder="https://github.com/... or https://example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="budget" class="label">Budget Range</label>
+                <select id="budget" name="budget" class="select">
+                  <option value="">Select a range...</option>
+                  <option value="under-500">Under $500</option>
+                  <option value="500-1500">$500 – $1,500</option>
+                  <option value="1500-5000">$1,500 – $5,000</option>
+                  <option value="5000-15000">$5,000 – $15,000</option>
+                  <option value="15000-plus">$15,000+</option>
+                  <option value="not-sure">Not Sure / Need Guidance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="timeline" class="label">Target Timeline</label>
+              <select id="timeline" name="timeline" class="select">
+                <option value="">Select...</option>
+                <option value="asap">ASAP / Urgent</option>
+                <option value="1-2-weeks">1–2 Weeks</option>
+                <option value="3-4-weeks">3–4 Weeks</option>
+                <option value="1-2-months">1–2 Months</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" aria-label="Submit project inquiry">
+              Send Project Details
+            </button>
+
+            <p class="form-footer">By submitting, you agree to be contacted via email about this project. No spam, ever.</p>
+          </form>
+
+          <!-- Success Message (shown after redirect from Netlify) -->
+          <div id="form-success" class="alert alert-success" hidden role="status" aria-live="polite">
+            <h3>Thanks for Reaching Out!</h3>
+            <p>I've received your message and will reply within 24 hours on weekdays.</p>
+            <p><strong>What happens next:</strong></p>
+            <ol>
+              <li>I'll review your details and may ask a few clarifying questions</li>
+              <li>We'll hop on a 15–30 min call (or async via Loom/email) to confirm scope</li>
+              <li>You'll get a fixed-price quote with timeline and deliverables</li>
+              <li>If it looks good, we start — usually within a few days</li>
+            </ol>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+          </div>
+        </div>
+
+        <!-- Contact Info Sidebar -->
+        <aside class="contact-sidebar">
+          <div class="card contact-info">
+            <h3>Other Ways to Reach Me</h3>
+
+            <div class="contact-method">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:[REPLACE: contact@email.com]" class="contact-link">[REPLACE: contact@email.com]</a>
+                <p class="contact-note">Best for detailed inquiries</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div>
+                <h4>Fiverr</h4>
+                <a href="https://www.fiverr.com/roysnehasish" target="_blank" rel="noopener noreferrer" class="contact-link">fiverr.com/roysnehasish</a>
+                <p class="contact-note">Verified Pro seller · Secure payments</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <h4>Response Time</h4>
+                <p class="contact-link" style="color: var(--color-text);">Within 24 hours (weekdays)</p>
+                <p class="contact-note">UTC+6 (Bangladesh) · US/EU overlap available</p>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h4>What Happens After You Contact Me</h4>
+            <ol class="process-mini" role="list">
+              <li><strong>Reply:</strong> I respond within 24h on weekdays</li>
+              <li><strong>Scope:</strong> 15–30 min call or async clarification</li>
+              <li><strong>Quote:</strong> Fixed price, clear deliverables, timeline</li>
+              <li><strong>Start:</strong> Deposit (50%), then I begin work</li>
+              <li><strong>Deliver:</strong> Milestone reviews, final handover, 14–30 day support</li>
+            </ol>
+          </div>
+
+          <div class="card contact-faq">
+            <h3>Quick Answers</h3>
+            <details>
+              <summary>Do you sign NDAs?</summary>
+              <p>Yes, happy to sign a mutual NDA before sharing sensitive details.</p>
+            </details>
+            <details>
+              <summary>Can you work on my existing codebase?</summary>
+              <p>Absolutely. Most of my work is fixing or extending existing React/Node.js/WordPress projects.</p>
+            </details>
+            <details>
+              <summary>Do you offer hourly rates?</summary>
+              <p>I prefer fixed-price for clarity. For ongoing work, monthly retainers are available.</p>
+            </details>
+            <details>
+              <summary>What if I'm not technical?</summary>
+              <p>No problem. I explain things in plain language and handle the technical decisions.</p>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" style="background: var(--color-text); color: var(--color-bg);" aria-labelledby="cta-title">
+    <div class="container text-center">
+      <h2 id="cta-title" style="color: var(--color-bg);">Prefer to Chat on Fiverr?</h2>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto var(--space-8);">
+        My Fiverr profile has verified reviews, secure payments, and the same services. Message me there if you prefer the platform.
+      </p>
+      <a href="https://www.fiverr.com/roysnehasish" class="btn btn-lg btn-outline" target="_blank" rel="noopener noreferrer" style="border-color: var(--color-accent); color: var(--color-accent);">Message on Fiverr</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .contact-form-wrapper h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .form-intro {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .required {
+    color: var(--color-error);
+  }
+
+  .form-footer {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+    text-align: center;
+    margin-top: var(--space-4);
+  }
+
+  .alert-success h3 {
+    color: var(--color-success);
+    margin-bottom: var(--space-3);
+  }
+
+  .alert-success p {
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+  }
+
+  .alert-success ol {
+    padding-left: var(--space-5);
+    margin: var(--space-4) 0;
+  }
+
+  .alert-success li {
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+
+  /* Contact Sidebar */
+  .contact-info {
+    position: sticky;
+    top: var(--space-8);
+  }
+
+  .contact-method {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .contact-method:last-of-type {
+    border-bottom: none;
+  }
+
+  .contact-icon {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--color-accent-light);
+    border-radius: var(--radius-md);
+    color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  [data-theme="dark"] .contact-icon {
+    background: var(--color-accent-light-dark);
+    color: var(--color-accent-dark);
+  }
+
+  .contact-method h4 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+  }
+
+  .contact-link {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    word-break: break-all;
+  }
+
+  .contact-link:hover {
+    color: var(--color-accent);
+  }
+
+  .contact-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    margin: var(--space-1) 0 0;
+  }
+
+  .process-mini {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+  }
+
+  .process-mini li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding: var(--space-2) 0;
+    line-height: var(--leading-relaxed);
+  }
+
+  .process-mini strong {
+    color: var(--color-text);
+  }
+
+  /* Contact FAQ */
+  .contact-faq {
+    margin-top: var(--space-6);
+  }
+
+  .contact-faq details {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2);
+    overflow: hidden;
+  }
+
+  .contact-faq summary {
+    padding: var(--space-3) var(--space-4);
+    cursor: pointer;
+    font-weight: var(--weight-medium);
+    list-style: none;
+    background: var(--color-bg-elevated);
+  }
+
+  .contact-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .contact-faq summary::after {
+    content: '+';
+    float: right;
+    color: var(--color-accent);
+    font-weight: var(--weight-bold);
+    transition: transform var(--transition-fast);
+  }
+
+  .contact-faq[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .contact-faq p {
+    padding: 0 var(--space-4) var(--space-3);
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script>
+  // Check for success redirect from Netlify
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success') === 'true') {
+      const form = document.querySelector('.contact-form');
+      const success = document.getElementById('form-success');
+      if (form && success) {
+        form.hidden = true;
+        success.hidden = false;
+        // Clean URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+  });
+</script>

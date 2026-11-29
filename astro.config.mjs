@@ -1,7 +1,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const SITE_URL = import.meta.env.SITE_URL || 'https://example.com';
+function resolveSiteUrl() {
+  const candidates = [process.env.SITE_URL, process.env.URL, 'https://royss.netlify.app'];
+  for (const value of candidates) {
+    if (!value) continue;
+    try {
+      return new URL(value).toString().replace(/\/$/, '');
+    } catch {
+      // Ignore invalid/placeholder values and try the next candidate
+    }
+  }
+}
+
+const SITE_URL = resolveSiteUrl();
 
 export default defineConfig({
   site: SITE_URL,
@@ -23,13 +35,10 @@ export default defineConfig({
   vite: {
     build: {
       cssMinify: true,
-      minify: 'terser',
-      terserOptions: {
-        compress: {
-          drop_console: true,
-          drop_debugger: true,
-        },
-      },
+      minify: 'esbuild',
+    },
+    esbuild: {
+      drop: ['console', 'debugger'],
     },
   },
   image: {

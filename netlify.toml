@@ -4,8 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  # [REPLACE: your-domain.com] — Update when you add a custom domain
-  SITE_URL = "https://[REPLACE: your-domain.com]"
+  # Set SITE_URL here (e.g. "https://your-domain.com") once you add a custom domain.
+  # Until then, the site falls back to Netlify's primary URL.
 
 [[headers]]
   # Security headers for all pages

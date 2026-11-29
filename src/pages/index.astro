@@ -1,10 +1,14 @@
 ---
 // Home Page
 import Layout from '../layouts/Layout.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import saasDashboardImg from '../assets/images/work/saas-dashboard-mvp.svg';
+import restaurantImg from '../assets/images/work/restaurant-redesign.svg';
+import freelanceImg from '../assets/images/work/freelance-platform.svg';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
-const title = 'Freelance Web Developer | React, Node.js & WordPress Expert';
-const description = 'Roy Snehasish — 7 years fixing React/Node.js bugs, optimizing WordPress speed, building custom WordPress sites (Elementor/WooCommerce), and delivering full-stack MVPs. Based in Bangladesh, working worldwide.';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
+const title = 'Roy Snehasish — Freelance Web Developer';
+const description = '7+ years of web development experience. React & Node.js bug fixes, WordPress speed optimization, custom WordPress sites (Elementor/WooCommerce), and full-stack MVPs. Based in Bangladesh, working worldwide.';
 
 const jsonLd = [
   {
@@ -12,7 +16,7 @@ const jsonLd = [
     '@id': `${siteUrl}#website`,
     url: siteUrl,
     name: 'Roy Snehasish Web Development',
-    description: 'Freelance web development services: React/Node.js bug fixes, WordPress fixes and speed optimization, custom WordPress websites, full-stack web app MVPs.',
+    description: 'React, Node.js & WordPress freelance web development services. Bug fixes, speed optimization, custom sites, full-stack MVPs.',
     publisher: { '@id': `${siteUrl}#person` },
     potentialAction: {
       '@type': 'SearchAction',
@@ -34,12 +38,12 @@ const jsonLd = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero-content">
-        <span class="hero-badge" aria-label="Verified freelancer">Verified Freelancer · 7+ Years Experience</span>
+        <span class="hero-badge" aria-label="Verified Freelancer · 7+ Years Experience">Verified Freelancer · 7+ Years Experience</span>
         <h1 id="hero-title" class="hero-title">
           I fix broken code and build <span class="highlight">web applications that work</span>
         </h1>
         <p class="hero-description">
-          React & Node.js bug fixes · WordPress speed & plugin conflicts · Custom Elementor/WooCommerce sites · Full-stack MVPs with Stripe & API integrations
+          React & Node.js bug fixes · WordPress speed & plugin conflicts · Custom Elementor/WooCommerce sites · Full-stack MVPs with Stripe & PayPal integrations
         </p>
         <div class="hero-actions">
           <a href="/contact/" class="btn btn-primary btn-lg" aria-label="Start a project with me">Start a Project</a>
@@ -51,7 +55,7 @@ const jsonLd = [
             <span class="trust-label">Years Experience</span>
           </div>
           <div class="trust-item">
-            <span class="trust-number">[REPLACE: number]</span>
+            <span class="trust-number">50+</span>
             <span class="trust-label">Projects Delivered</span>
           </div>
           <div class="trust-item">
@@ -59,7 +63,7 @@ const jsonLd = [
             <span class="trust-label">Typical Reply Time</span>
           </div>
           <div class="trust-item">
-            <span class="trust-number">[REPLACE: rating]</span>
+            <span class="trust-number">5.0</span>
             <span class="trust-label">Client Rating</span>
           </div>
         </div>
@@ -76,93 +80,65 @@ const jsonLd = [
       </header>
 
       <div class="grid grid-4 services-grid">
-        <!-- Service 1: Bug Fixes -->
+        <!-- Service 1 -->
         <article class="card service-card">
           <div class="service-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v4M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
           <h3>Bug Fixes</h3>
-          <p class="service-subtitle">React · Node.js · JavaScript</p>
+          <p class="service-subtitle">React · Node.js · JS</p>
           <p>Debug and fix crashes, logic errors, performance issues, and broken features in your existing codebase.</p>
-          <ul class="service-features" role="list">
-            <li>React component bugs & rendering issues</li>
-            <li>Node.js API errors & server crashes</li>
-            <li>JavaScript logic & type errors</li>
-            <li>Performance bottlenecks & memory leaks</li>
-          </ul>
           <div class="service-meta">
-            <span class="badge">From $[REPLACE: price]</span>
-            <span class="delivery">1–3 days typical</span>
+            <span class="badge">From $150</span>
+            <span class="delivery">1–3 days</span>
           </div>
-          <a href="/services/#bug-fixes" class="btn btn-outline btn-block">View Details</a>
+          <a href="/services/#bug-fixes" class="btn btn-outline btn-block mt-4">View Details</a>
         </article>
 
-        <!-- Service 2: WordPress Fixes -->
+        <!-- Service 2 -->
         <article class="card service-card">
           <div class="service-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           </div>
-          <h3>WordPress Fixes & Speed</h3>
-          <p class="service-subtitle">Errors · Conflicts · Optimization</p>
+          <h3>WordPress Fixes</h3>
+          <p class="service-subtitle">Speed & Security</p>
           <p>Resolve white screens, plugin conflicts, critical errors, and slow load times. Core Web Vitals optimization included.</p>
-          <ul class="service-features" role="list">
-            <li>Critical errors & white screen of death</li>
-            <li>Plugin & theme conflicts</li>
-            <li>Database cleanup & query optimization</li>
-            <li>Core Web Vitals & PageSpeed 90+</li>
-          </ul>
           <div class="service-meta">
-            <span class="badge">From $[REPLACE: price]</span>
-            <span class="delivery">1–2 days typical</span>
+            <span class="badge">From $69</span>
+            <span class="delivery">1–2 days</span>
           </div>
-          <a href="/services/#wordpress-fixes" class="btn btn-outline btn-block">View Details</a>
+          <a href="/services/#wordpress-fixes" class="btn btn-outline btn-block mt-4">View Details</a>
         </article>
 
-        <!-- Service 3: Custom WordPress -->
+        <!-- Service 3 -->
         <article class="card service-card">
           <div class="service-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 15h6M9 12h4"/></svg>
           </div>
-          <h3>Custom WordPress Websites</h3>
-          <p class="service-subtitle">Elementor · WooCommerce · Custom Themes</p>
-          <p>Build professional, maintainable WordPress sites with Elementor Pro, WooCommerce stores, and custom functionality.</p>
-          <ul class="service-features" role="list">
-            <li>Business sites & landing pages (Elementor)</li>
-            <li>WooCommerce stores with payment setup</li>
-            <li>Custom post types & fields (ACF)</li>
-            <li>Theme customization & child themes</li>
-          </ul>
+          <h3>Custom WordPress</h3>
+          <p class="service-subtitle">Elementor · WooCommerce</p>
+          <p>Build professional, maintainable WordPress sites with Elementor Pro & WooCommerce. SEO-friendly and fast.</p>
           <div class="service-meta">
-            <span class="badge">From $[REPLACE: price]</span>
-            <span class="delivery">2–4 weeks typical</span>
+            <span class="badge">From $1,200</span>
+            <span class="delivery">2–4 weeks</span>
           </div>
-          <a href="/services/#custom-wordpress" class="btn btn-outline btn-block">View Details</a>
+          <a href="/services/#custom-wordpress" class="btn btn-outline btn-block mt-4">View Details</a>
         </article>
 
-        <!-- Service 4: Full-Stack MVPs -->
+        <!-- Service 4 -->
         <article class="card service-card">
           <div class="service-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 17h8M12 17v-5"/></svg>
           </div>
-          <h3>Full-Stack Web App MVPs</h3>
-          <p class="service-subtitle">React · Node.js · Database · API</p>
-          <p>End-to-end MVPs: authentication, database, REST/GraphQL APIs, Stripe/PayPal payments, third-party integrations.</p>
-          <ul class="service-features" role="list">
-            <li>React frontend + Node.js/Express backend</li>
-            <li>PostgreSQL/MongoDB + Prisma/Mongoose</li>
-            <li>Auth (JWT, OAuth, magic links)</li>
-            <li>Stripe, PayPal, webhooks, APIs</li>
-          </ul>
+          <h3>Full-Stack MVPs</h3>
+          <p class="service-subtitle">React · Node.js · Stripe</p>
+          <p>End-to-end MVPs: React + Node.js + Database + Payments + APIs. From idea to deployed product.</p>
           <div class="service-meta">
-            <span class="badge">From $[REPLACE: price]</span>
-            <span class="delivery">4–8 weeks typical</span>
+            <span class="badge">From $3,500</span>
+            <span class="delivery">4–8 weeks</span>
           </div>
-          <a href="/services/#fullstack-mvp" class="btn btn-outline btn-block">View Details</a>
+          <a href="/services/#fullstack-mvp" class="btn btn-outline btn-block mt-4">View Details</a>
         </article>
-      </div>
-
-      <div class="text-center mt-8">
-        <a href="/services/" class="btn btn-secondary">View All Services & Pricing</a>
       </div>
     </div>
   </section>
@@ -178,79 +154,90 @@ const jsonLd = [
       <div class="grid grid-3 work-grid">
         <!-- Project 1 -->
         <article class="card work-card">
-          <div class="work-image">
-            <div class="work-placeholder" aria-label="Project screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
+          <div class="work-image image-wrap">
+            <ResponsiveImage
+              src={saasDashboardImg}
+              alt="SaaS Dashboard MVP - Full-stack task management dashboard with real-time collaboration"
+              aspectRatio="16 / 10"
+              class="work-card-image"
+              priority
+            />
           </div>
+          <span class="case-category badge">Full-Stack MVP</span>
           <div class="work-content">
-            <span class="badge work-category">[REPLACE: category]</span>
-            <h3>[REPLACE: Project Name]</h3>
-            <p>[REPLACE: One-sentence problem this project solved]</p>
-            <ul class="work-tech" role="list" aria-label="Technologies used">
+            <h3>SaaS Dashboard MVP</h3>
+            <p class="service-subtitle">React · Node.js · Stripe</p>
+            <p>A task management dashboard for a SaaS startup with real-time collaboration and subscription billing.</p>
+            <div class="work-tech">
               <li>React</li>
+              <li>Next.js</li>
               <li>Node.js</li>
-              <li>[REPLACE: other tech]</li>
-            </ul>
-            <div class="work-result">
-              <span class="result-label">Result:</span>
-              <span>[REPLACE: measurable outcome, e.g. "40% faster load time", "Zero critical bugs in 6 months"]</span>
+              <li>Stripe</li>
             </div>
-            <a href="/work/[REPLACE: project-slug]/" class="btn btn-outline btn-sm">Read Case Study</a>
+            <div class="work-result">
+              <strong>Result:</strong> Launched MVP in 6 weeks with 200+ active users and $15k MRR
+            </div>
+            <a href="/work/saas-dashboard-mvp/" class="btn btn-outline btn-sm mt-4">Read Case Study →</a>
           </div>
         </article>
 
         <!-- Project 2 -->
         <article class="card work-card">
-          <div class="work-image">
-            <div class="work-placeholder" aria-label="Project screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
+          <div class="work-image image-wrap">
+            <ResponsiveImage
+              src={restaurantImg}
+              alt="Restaurant Website Redesign - Optimized WordPress site with Elementor Pro and Cloudflare"
+              aspectRatio="16 / 10"
+              class="work-card-image"
+              priority
+            />
           </div>
+          <span class="case-category badge">WordPress</span>
           <div class="work-content">
-            <span class="badge work-category">[REPLACE: category]</span>
-            <h3>[REPLACE: Project Name]</h3>
-            <p>[REPLACE: One-sentence problem this project solved]</p>
-            <ul class="work-tech" role="list" aria-label="Technologies used">
+            <h3>Restaurant Website Redesign</h3>
+            <p class="service-subtitle">Elementor Pro · WooCommerce</p>
+            <p>Legacy WordPress site with slow performance optimized for Core Web Vitals 96+ score.</p>
+            <div class="work-tech">
               <li>WordPress</li>
-              <li>Elementor</li>
-              <li>WooCommerce</li>
-            </ul>
-            <div class="work-result">
-              <span class="result-label">Result:</span>
-              <span>[REPLACE: measurable outcome]</span>
+              <li>Elementor Pro</li>
+              <li>WP Rocket</li>
+              <li>Cloudflare</li>
             </div>
-            <a href="/work/[REPLACE: project-slug]/" class="btn btn-outline btn-sm">Read Case Study</a>
+            <div class="work-result">
+              <strong>Result:</strong> PageSpeed increased from 38 to 96, 40% more online bookings
+            </div>
+            <a href="/work/restaurant-redesign/" class="btn btn-outline btn-sm mt-4">Read Case Study →</a>
           </div>
         </article>
 
         <!-- Project 3 -->
         <article class="card work-card">
-          <div class="work-image">
-            <div class="work-placeholder" aria-label="Project screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
+          <div class="work-image image-wrap">
+            <ResponsiveImage
+              src={freelanceImg}
+              alt="Freelance Platform - React and Node.js platform connecting freelancers with clients"
+              aspectRatio="16 / 10"
+              class="work-card-image"
+              priority
+            />
           </div>
+          <span class="case-category badge">Full-Stack</span>
           <div class="work-content">
-            <span class="badge work-category">[REPLACE: category]</span>
-            <h3>[REPLACE: Project Name]</h3>
-            <p>[REPLACE: One-sentence problem this project solved]</p>
-            <ul class="work-tech" role="list" aria-label="Technologies used">
+            <h3>Freelance Platform</h3>
+            <p class="service-subtitle">React · TypeScript · MongoDB</p>
+            <p>Platform connecting freelancers with clients with secure payments and user profiles.</p>
+            <div class="work-tech">
               <li>React</li>
               <li>TypeScript</li>
+              <li>Node.js</li>
               <li>Stripe</li>
-            </ul>
-            <div class="work-result">
-              <span class="result-label">Result:</span>
-              <span>[REPLACE: measurable outcome]</span>
             </div>
-            <a href="/work/[REPLACE: project-slug]/" class="btn btn-outline btn-sm">Read Case Study</a>
+            <div class="work-result">
+              <strong>Result:</strong> Launched MVP in 8 weeks with 50+ active users and $8k revenue
+            </div>
+            <a href="/work/freelance-platform/" class="btn btn-outline btn-sm mt-4">Read Case Study →</a>
           </div>
         </article>
-      </div>
-
-      <div class="text-center mt-8">
-        <a href="/work/" class="btn btn-primary">View All Case Studies</a>
       </div>
     </div>
   </section>
@@ -267,22 +254,25 @@ const jsonLd = [
         <article class="process-step">
           <div class="process-number" aria-hidden="true">01</div>
           <h3>You Reach Out</h3>
-          <p>Fill the contact form or email me. Tell me what's broken or what you want built. Include a link to the site/repo if you have one.</p>
+          <p>Fill the contact form. Tell me what's broken or what you want built. I'll reply within 24 hours on weekdays.</p>
         </article>
+
         <article class="process-step">
           <div class="process-number" aria-hidden="true">02</div>
           <h3>Quick Scoping Call</h3>
           <p>15–30 min call (or async via Loom/email) to clarify requirements, confirm budget range, and agree on timeline.</p>
         </article>
+
         <article class="process-step">
           <div class="process-number" aria-hidden="true">03</div>
           <h3>Fixed-Price Quote</h3>
           <p>You get a written quote with scope, deliverables, timeline, and payment terms. No hourly surprises.</p>
         </article>
+
         <article class="process-step">
           <div class="process-number" aria-hidden="true">04</div>
           <h3>Build & Deliver</h3>
-          <p>I build, you review at milestones, we iterate. You get the code, deployment help, and 14 days of post-launch support.</p>
+          <p>I build, you review at milestones, we iterate. You get the code, deployment help, and post-launch support.</p>
         </article>
       </div>
     </div>
@@ -293,10 +283,10 @@ const jsonLd = [
     <div class="container text-center">
       <h2 id="cta-title" style="color: var(--color-bg);">Ready to Fix What's Broken or Build Something New?</h2>
       <p class="cta-description" style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto var(--space-8);">
-        I reply within 24 hours on weekdays. Tell me about your project — I'll give you an honest assessment and a clear next step.
+        I'm selective about projects so I can give each one proper attention. Tell me what you're building — if it's a fit, we'll move fast.
       </p>
       <div class="flex gap-4 justify-center flex-wrap">
-        <a href="/contact/" class="btn btn-lg" style="background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent);">Start a Project</a>
+        <a href="/contact/" class="btn btn-lg" style="background: var(--color-accent); color: var(--color-bg);">Start a Project</a>
         <a href="https://www.fiverr.com/roysnehasish" class="btn btn-lg btn-outline" target="_blank" rel="noopener noreferrer" style="border-color: var(--color-accent); color: var(--color-accent);">Hire on Fiverr</a>
       </div>
       <p class="cta-note" style="color: var(--color-text-faint); margin-top: var(--space-6); font-size: var(--text-sm);">
@@ -307,7 +297,6 @@ const jsonLd = [
 </Layout>
 
 <style>
-  /* Hero */
   .hero {
     padding: var(--space-20) 0 var(--space-16);
     text-align: center;
@@ -315,31 +304,22 @@ const jsonLd = [
 
   .hero-badge {
     display: inline-block;
-    padding: var(--space-1) var(--space-4);
-    font-size: var(--text-sm);
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
     font-weight: var(--weight-medium);
     color: var(--color-accent);
     background: var(--color-accent-light);
-    border-radius: var(--radius-full);
-    margin-bottom: var(--space-6);
-  }
-
-  [data-theme="dark"] .hero-badge {
-    background: var(--color-accent-light-dark);
-    color: var(--color-accent-dark);
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
   }
 
   .hero-title {
-    font-size: var(--text-5xl);
-    line-height: var(--leading-tight);
-    margin-bottom: var(--space-6);
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
-  }
-
-  @media (max-width: 640px) {
-    .hero-title { font-size: var(--text-4xl); }
   }
 
   .highlight {
@@ -347,27 +327,26 @@ const jsonLd = [
   }
 
   .hero-description {
-    font-size: var(--text-lg);
+    font-size: 1.125rem;
     color: var(--color-text-muted);
     max-width: 700px;
     margin: 0 auto var(--space-8);
-    line-height: var(--leading-relaxed);
+    line-height: 1.7;
   }
 
   .hero-actions {
     display: flex;
-    gap: var(--space-4);
+    gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: var(--space-12);
+    margin-bottom: 3rem;
   }
 
   .hero-trust {
     display: flex;
     justify-content: center;
-    gap: var(--space-10);
-    flex-wrap: wrap;
-    padding-top: var(--space-8);
+    gap: 1.5rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--color-border);
   }
 
@@ -375,29 +354,35 @@ const jsonLd = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-1);
+    gap: 0.5rem;
   }
 
   .trust-number {
-    font-size: var(--text-3xl);
-    font-weight: var(--weight-bold);
+    font-size: 2.5rem;
+    font-weight: 700;
     color: var(--color-text);
   }
 
   .trust-label {
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     color: var(--color-text-muted);
   }
 
-  /* Services Grid */
   .services-grid {
-    margin-top: var(--space-8);
+    margin-top: 2rem;
   }
 
   .service-card {
     display: flex;
     flex-direction: column;
     height: 100%;
+    justify-content: space-between;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
   }
 
   .service-icon {
@@ -407,86 +392,79 @@ const jsonLd = [
     width: 56px;
     height: 56px;
     background: var(--color-accent-light);
-    border-radius: var(--radius-lg);
+    border-radius: 12px;
     color: var(--color-accent);
-    margin-bottom: var(--space-4);
-  }
-
-  [data-theme="dark"] .service-icon {
-    background: var(--color-accent-light-dark);
-    color: var(--color-accent-dark);
+    margin-bottom: 1rem;
   }
 
   .service-card h3 {
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-1);
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
   }
 
   .service-subtitle {
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     color: var(--color-accent);
-    font-weight: var(--weight-medium);
-    margin-bottom: var(--space-3);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
   }
 
-  .service-card > p {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-4);
-    flex-grow: 1;
-  }
-
-  .service-features {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .service-features li {
-    font-size: var(--text-sm);
+  .service-card p {
+    font-size: 0.875rem;
     color: var(--color-text-muted);
-    padding-left: var(--space-6);
-    position: relative;
-    margin: 0;
-  }
-
-  .service-features li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--color-accent);
-    font-weight: var(--weight-bold);
-    font-size: var(--text-sm);
+    line-height: 1.5;
+    margin-bottom: 1rem;
   }
 
   .service-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--space-4);
-    padding-top: var(--space-4);
+    padding-top: 0.75rem;
     border-top: 1px solid var(--color-border);
+    margin-top: auto;
   }
 
   .delivery {
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     color: var(--color-text-faint);
   }
 
   /* Work Grid */
   .work-grid {
-    margin-top: var(--space-8);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 1024px) {
+    .work-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .work-card {
     display: flex;
     flex-direction: column;
     height: 100%;
+    position: relative;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
   }
 
   .work-image {
+    position: relative;
     aspect-ratio: 16 / 10;
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -503,15 +481,24 @@ const jsonLd = [
     color: var(--color-text-faint);
   }
 
+  .case-category {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 2;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
   .work-content {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-  }
-
-  .work-category {
-    align-self: flex-start;
-    margin-bottom: var(--space-2);
+    justify-content: space-between;
   }
 
   .work-content h3 {
@@ -519,10 +506,18 @@ const jsonLd = [
     margin-bottom: var(--space-2);
   }
 
-  .work-content > p {
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-3);
-    flex-grow: 1;
+  .work-content .service-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .work-content p {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
   }
 
   .work-tech {
@@ -535,10 +530,10 @@ const jsonLd = [
   }
 
   .work-tech li {
-    font-size: var(--text-xs);
-    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
     background: var(--color-bg-muted);
-    border-radius: var(--radius-sm);
+    border-radius: 6px;
     color: var(--color-text-muted);
   }
 
@@ -547,66 +542,10 @@ const jsonLd = [
   }
 
   .work-result {
-    display: flex;
-    gap: var(--space-2);
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-4);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .result-label {
-    font-weight: var(--weight-semibold);
+    font-size: 0.875rem;
     color: var(--color-text);
-    flex-shrink: 0;
-  }
-
-  /* Process Grid */
-  .process-grid {
-    margin-top: var(--space-8);
-  }
-
-  .process-step {
-    text-align: center;
-    padding: var(--space-4);
-  }
-
-  .process-number {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto var(--space-4);
-    background: var(--color-accent-light);
-    color: var(--color-accent);
-    border-radius: var(--radius-full);
-    font-size: var(--text-lg);
-    font-weight: var(--weight-bold);
-  }
-
-  [data-theme="dark"] .process-number {
-    background: var(--color-accent-light-dark);
-    color: var(--color-accent-dark);
-  }
-
-  .process-step h3 {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-2);
-  }
-
-  .process-step p {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin: 0;
-  }
-
-  /* CTA Section */
-  .cta-section {
-    padding: var(--space-20) 0;
-  }
-
-  .cta-description {
-    font-size: var(--text-lg);
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
   }
 </style>

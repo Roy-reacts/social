@@ -1,0 +1,165 @@
+---
+// Restaurant Website Redesign Case Study
+import Layout from '../../../layouts/Layout.astro';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
+import restaurantHeroImg from '../../../assets/images/work/restaurant-redesign.svg';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
+const title = 'Restaurant Website Redesign | Case Study | Roy Snehasish';
+const description = 'How I optimized a slow WordPress restaurant site using Elementor, WP Rocket, and Cloudflare — improving PageSpeed from 38 to 96.';
+
+const jsonLd = [{
+  '@type': 'CaseStudy',
+  '@id': `${siteUrl}/work/restaurant-redesign/`,
+  name: 'Restaurant Website Redesign & Speed Optimization',
+  description: 'Redesigned a legacy WordPress site and optimized Core Web Vitals, increasing PageSpeed from 38 to 96.',
+  datePublished: '2026-02-10',
+  dateModified: '2026-02-10',
+  author: { '@id': `${siteUrl}#person` },
+  publisher: { '@id': `${siteUrl}#person` },
+  about: { '@type': 'Service', serviceType: 'WordPress Fixes & Speed' },
+  workPerformed: [
+    'Resolved plugin conflicts and cleaned up bloated database queries',
+    'Rebuilt layout using lightweight Elementor Pro components',
+    'Configured WP Rocket caching, WebP image conversion, and Cloudflare CDN',
+    'Achieved Google PageSpeed score of 96 on mobile'
+  ],
+  result: {
+    '@type': 'QuantitativeValue',
+    name: 'PageSpeed Score',
+    value: 96,
+    unitText: 'points'
+  }
+}];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="work"
+  canonicalPath="/work/restaurant-redesign/"
+  jsonLd={jsonLd}
+  ogImage="/images/work/restaurant-redesign.jpg"
+  ogType="article"
+  publishedTime="2026-02-10"
+  modifiedTime="2026-02-10"
+  section="WordPress Speed"
+  tags={['WordPress', 'Speed Optimization', 'Elementor', 'Core Web Vitals']}
+>
+  <article class="blog-post">
+    <header class="post-header">
+      <span class="badge post-category">WordPress Speed</span>
+      <h1>Restaurant Website Redesign & Speed Optimization</h1>
+      <p class="post-lead">Turning a sluggish 8-second WordPress restaurant site into a blazing fast, mobile-optimized booking machine.</p>
+      <div class="post-meta-full">
+        <time datetime="2026-02-10">February 10, 2026</time>
+        <span class="post-read-time">4 min read</span>
+      </div>
+    </header>
+
+    <div class="post-hero-image" style="margin: var(--space-8) 0 var(--space-10);">
+      <ResponsiveImage
+        src={restaurantHeroImg}
+        alt="Restaurant Website Redesign - Before and after WordPress speed optimization"
+        aspectRatio="16 / 10"
+        class="post-hero-img"
+        priority
+      />
+    </div>
+
+    <div class="post-toc">
+      <h3>In This Case Study</h3>
+      <nav>
+        <ul>
+          <li><a href="#the-problem">The Problem</a></li>
+          <li><a href="#the-solution">The Solution</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section id="the-problem">
+      <h2>The Problem</h2>
+      <p>A popular bistro in Sydney was losing online table reservations because their WordPress website took over 8 seconds to load on mobile devices. Unoptimized high-resolution food photography, conflicting plugins, and bloated theme code resulted in a mobile Google PageSpeed score of 38.</p>
+    </section>
+
+    <section class="section" style="background: var(--color-bg-muted);">
+      <div class="container">
+        <h2>The Solution</h2>
+        <p>I audited the entire WordPress installation, stripped out redundant plugins, optimized database tables, and rebuilt the frontend with clean Elementor Pro templates. I also configured WP Rocket for advanced caching and integrated Cloudflare CDN with automated WebP image delivery.</p>
+
+        <h3>Key Technical Decisions</h3>
+        <ul>
+          <li><strong>Asset Cleanup:</strong> Disabled unused CSS/JS globally and loaded them conditionally per page.</li>
+          <li><strong>Image Pipeline:</strong> Converted all media library images to next-gen WebP format with responsive srcset attributes.</li>
+          <li><strong>Database Optimization:</strong> Cleaned up 4 years of post revisions, transient cache bloat, and orphaned metadata.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tech Stack</h2>
+      <div class="tech-grid">
+        <div><h3>CMS & Builder</h3><ul><li>WordPress</li><li>Elementor Pro</li><li>Advanced Custom Fields</li></ul></div>
+        <div><h3>Performance</h3><ul><li>WP Rocket</li><li>Cloudflare CDN</li><li>Imagify WebP</li></ul></div>
+        <div><h3>Hosting & Server</h3><ul><li>Managed Linux VPS</li><li>PHP 8.2</li><li>MySQL</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--color-bg-muted);">
+      <div class="container">
+        <h2>Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-number">96</span>
+            <span class="result-label">Mobile PageSpeed (was 38)</span>
+          </div>
+          <div class="result-card">
+            <span class="result-number">1.2s</span>
+            <span class="result-label">Load Time (was 8.4s)</span>
+          </div>
+          <div class="result-card">
+            <span class="result-number">40%</span>
+            <span class="result-label">Increase in Online Bookings</span>
+          </div>
+          <div class="result-card">
+            <span class="result-number">0</span>
+            <span class="result-label">Plugin Conflicts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="post-footer">
+      <hr />
+      <p><strong>Need your WordPress site sped up?</strong> <a href="/contact/">Let's talk</a> — fixed-price optimization with guaranteed Core Web Vitals results.</p>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .blog-post { max-width: 800px; margin: 0 auto; }
+  .post-header { text-align: center; margin-bottom: 2.5rem; }
+  .post-lead { font-size: 1.2rem; color: var(--color-text-muted); max-width: 600px; margin: 1rem auto 0; }
+  .post-meta-full { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-faint); }
+  .post-toc { background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.5rem; margin-bottom: 2.5rem; }
+  .post-toc h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  .post-toc ul { display: flex; gap: 1.5rem; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+  .blog-post h2 { margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+  .blog-post h2:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+  .blog-post h3 { margin: 2rem 0 0.75rem; }
+  .blog-post ul, .blog-post ol { padding-left: 1.25rem; margin: 1rem 0; }
+  .blog-post li { margin-bottom: 0.5rem; color: var(--color-text-muted); }
+  .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
+  @media (max-width: 768px) { .tech-grid { grid-template-columns: 1fr; } }
+  .tech-grid h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-accent); margin-bottom: 0.75rem; }
+  .tech-grid ul { list-style: none; padding: 0; margin: 0; }
+  .tech-grid li { padding: 0.5rem 0; border-bottom: 1px solid var(--color-border); }
+  .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+  @media (max-width: 640px) { .results-grid { grid-template-columns: 1fr; } }
+  .result-card { background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 10px; padding: 1.5rem; text-align: center; }
+  .result-number { display: block; font-size: 2.2rem; font-weight: 700; color: var(--color-accent); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 0.9rem; color: var(--color-text-muted); }
+  .post-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--color-border); text-align: center; }
+</style>

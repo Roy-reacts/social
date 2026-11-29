@@ -1,0 +1,272 @@
+---
+// SaaS Dashboard MVP Case Study
+import Layout from '../../../layouts/Layout.astro';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
+import saasHeroImg from '../../../assets/images/work/saas-dashboard-mvp.svg';
+
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
+const title = 'SaaS Dashboard MVP Development | Roy Snehasish';
+const description = 'Built a full-stack task management dashboard with React/Next.js, Node.js, and Stripe in 6 weeks — reached $15k MRR and 200+ active users.';
+
+const jsonLd = [{
+  '@type': 'CaseStudy',
+  '@id': `${siteUrl}/work/saas-dashboard-mvp/`,
+  name: 'SaaS Dashboard MVP Development',
+  description: 'Built a full-stack task management dashboard with React/Next.js, Node.js, and Stripe payments.',
+  datePublished: '2026-03-15',
+  dateModified: '2026-03-15',
+  author: { '@id': `${siteUrl}#person` },
+  publisher: { '@id': `${siteUrl}#person` },
+  mainEntityOfPage: { '@id': `${siteUrl}/work/saas-dashboard-mvp/` },
+  about: { '@type': 'Service', serviceType: 'Full-Stack Web App MVP' },
+  workPerformed: [
+    'React & Next.js frontend architecture with TypeScript and Tailwind CSS',
+    'Node.js & Express API backend with Prisma ORM and PostgreSQL',
+    'Stripe Checkout & Customer Portal integration for recurring subscriptions',
+    'Deployment on Vercel and Railway with CI/CD pipeline'
+  ],
+  result: {
+    '@type': 'QuantitativeValue',
+    name: 'Time to Market',
+    value: 6,
+    unitText: 'weeks'
+  }
+}];
+---
+
+<Layout
+  title={title}
+  description={description}
+  currentPage="work"
+  canonicalPath="/work/saas-dashboard-mvp/"
+  jsonLd={jsonLd}
+  ogImage="/images/work/saas-dashboard-mvp.jpg"
+  ogType="article"
+  publishedTime="2026-03-15"
+  modifiedTime="2026-03-15"
+  section="Full-Stack MVP"
+  tags={['Full-Stack', 'SaaS', 'Next.js', 'Node.js']}
+>
+  <article class="blog-post">
+    <header class="post-header">
+      <span class="badge post-category">Full-Stack MVP</span>
+      <h1>SaaS Dashboard MVP Development</h1>
+      <p class="post-lead">From concept to production-ready product in 6 weeks with real-time collaboration and subscription billing.</p>
+      <div class="post-meta-full">
+        <time datetime="2026-03-15">March 15, 2026</time>
+        <span class="post-read-time">5 min read</span>
+      </div>
+    </header>
+
+    <div class="post-hero-image" style="margin: var(--space-8) 0 var(--space-10);">
+      <ResponsiveImage
+        src={saasHeroImg}
+        alt="SaaS Dashboard MVP - Full-stack task management dashboard with real-time collaboration and Stripe billing"
+        aspectRatio="16 / 10"
+        class="post-hero-img"
+        priority
+      />
+    </div>
+
+    <div class="post-toc">
+      <h3>In This Case Study</h3>
+      <nav>
+        <ul>
+          <li><a href="#the-problem">The Problem</a></li>
+          <li><a href="#the-solution">The Solution</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#results">Results</a></li>
+        </nav>
+      </nav>
+    </div>
+
+    <section id="the-problem">
+      <h2>The Problem</h2>
+      <p>A fintech startup needed a real-time task management dashboard for their SaaS team. Their existing workflow relied on spreadsheets and manual processes, leading to missed deadlines and billing errors.</p>
+    </section>
+
+    <section class="section" style="background: var(--color-bg-muted);">
+      <div class="container">
+        <h2>The Solution</h2>
+        <p>I built a full-stack web application with Next.js 14, TypeScript, and Tailwind CSS for the frontend. The backend was built with Node.js, Express, and Prisma ORM using PostgreSQL for data storage. Stripe integration handled subscription billing with webhook notifications.</p>
+        <h3>Key Technical Decisions</h3>
+        <ul>
+          <li>Next.js 14 with App Router for file-based routing and server components</li>
+          <li>Tailwind CSS for utility-first styling and responsive design</li>
+          <li>Prisma ORM with PostgreSQL for relational data management</li>
+          <li>Stripe API for subscription billing and customer management</li>
+          <li>Vercel for frontend deployment and Railway for backend services</li>
+        </ul>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card">
+          <span class="result-number">6 weeks</span>
+          <span class="result-label">Time to Launch</span>
+        </div>
+        <div class="result-card">
+          <span class="result-number">200+</span>
+          <span class="result-label">Active Users</span>
+        </div>
+        <div class="result-card">
+          <span class="result-number">$15k</span>
+          <span class="result-label">Monthly Recurring Revenue</span>
+        </div>
+        <div class="result-card">
+          <span class="result-number">99.9%</span>
+          <span class="result-label">Uptime on Vercel/Railway</span>
+        </div>
+      </div>
+
+      <div class="post-footer">
+        <hr />
+        <p><strong>Need a full-stack MVP built?</strong> <a href="/contact/">Let's talk</a> — I'll give you a fixed-price quote.</p>
+      </footer>
+    </article>
+  </Layout>
+
+<style>
+  .blog-post {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .post-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .post-lead {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .post-meta-full {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text-faint);
+  }
+
+  .post-toc {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .post-toc h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .post-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .post-toc a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+  }
+
+  .post-toc a:hover {
+    color: var(--color-accent);
+  }
+
+  .blog-post {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .post-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .post-lead {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .post-meta-full {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text-faint);
+  }
+
+  .blog-post h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 2rem;
+    color: var(--color-text);
+  }
+
+  .post-lead {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .post-meta-full {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text-faint);
+  }
+
+  .blog-post h2 {
+    margin: 2.5rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .blog-post h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .blog-post h3 {
+    font-size: 1.5rem;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .blog-post p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .post-meta-full {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+</style>

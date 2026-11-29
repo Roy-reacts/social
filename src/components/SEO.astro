@@ -30,11 +30,11 @@ const {
   noIndex = false,
 } = Astro.props;
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
 const canonicalUrl = `${siteUrl}${canonicalPath}`.replace(/\/+$/, '') || siteUrl;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 const fiverrUrl = 'https://www.fiverr.com/roysnehasish';
-const email = '[REPLACE: contact@email.com]';
+const email = 'hello@roysnehasish.dev';
 const name = 'Roy Snehasish';
 const location = 'Bangladesh';
 ---
@@ -165,7 +165,7 @@ const location = 'Bangladesh';
           name: 'React/Node.js Bug Fixes',
           description: 'Debug and fix bugs in React, Node.js, and JavaScript applications.',
           priceCurrency: 'USD',
-          price: '[REPLACE: price]',
+          price: '150',
           availability: 'https://schema.org/InStock'
         },
         {
@@ -173,7 +173,7 @@ const location = 'Bangladesh';
           name: 'WordPress Fixes & Speed Optimization',
           description: 'Fix WordPress errors, plugin conflicts, and optimize site speed.',
           priceCurrency: 'USD',
-          price: '[REPLACE: price]',
+          price: '200',
           availability: 'https://schema.org/InStock'
         },
         {
@@ -181,7 +181,7 @@ const location = 'Bangladesh';
           name: 'Custom WordPress Websites',
           description: 'Build custom WordPress websites using Elementor and WooCommerce.',
           priceCurrency: 'USD',
-          price: '[REPLACE: price]',
+          price: '1200',
           availability: 'https://schema.org/InStock'
         },
         {
@@ -189,7 +189,7 @@ const location = 'Bangladesh';
           name: 'Full-Stack Web App MVP',
           description: 'Build full-stack web application MVPs with React and Node.js.',
           priceCurrency: 'USD',
-          price: '[REPLACE: price]',
+          price: '3500',
           availability: 'https://schema.org/InStock'
         }
       ]

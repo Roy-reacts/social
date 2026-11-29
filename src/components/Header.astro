@@ -4,10 +4,9 @@ interface Props {
   currentPage?: string;
 }
 const { currentPage = 'home' } = Astro.props;
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://example.com';
 const fiverrUrl = 'https://www.fiverr.com/roysnehasish';
 ---
-
 <header class="header" role="banner">
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="Roy Snehasish — Home">
@@ -183,7 +182,7 @@ const fiverrUrl = 'https://www.fiverr.com/roysnehasish';
     width: 100%;
     height: 2px;
     background: var(--color-text);
-    transition: transform var(--transition-base);
+    transition: transform var(--transition-fast);
   }
 
   .hamburger::before { top: -7px; }
@@ -278,7 +277,6 @@ const fiverrUrl = 'https://www.fiverr.com/roysnehasish';
 </style>
 
 <script>
-  // Mobile menu toggle
   const btn = document.querySelector('.mobile-menu-btn');
   const nav = document.querySelector('#mobile-nav');
 
@@ -289,7 +287,6 @@ const fiverrUrl = 'https://www.fiverr.com/roysnehasish';
       nav.hidden = expanded;
     });
 
-    // Close on link click
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         btn.setAttribute('aria-expanded', 'false');
@@ -297,7 +294,6 @@ const fiverrUrl = 'https://www.fiverr.com/roysnehasish';
       });
     });
 
-    // Close on escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !nav.hidden) {
         btn.setAttribute('aria-expanded', 'false');

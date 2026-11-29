@@ -138,3 +138,36 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Responsive Image Utilities */
+.image-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+}
+
+.image-responsive {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-md);
+}
+
+.image-placeholder svg {
+  width: 48px;
+  height: 48px;
+  color: var(--color-text-faint);
+}

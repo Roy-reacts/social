@@ -2,24 +2,18 @@
 // Contact Page with Netlify Forms
 import Layout from '../../layouts/Layout.astro';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
 const title = 'Contact Me | Roy Snehasish';
 const description = 'Get in touch for a fixed-price quote on React/Node.js bug fixes, WordPress optimization, custom WordPress sites, or full-stack MVP development. I reply within 24 hours.';
 
 const jsonLd = [
   {
-    '@type': 'ContactPage',
+    '@type': 'WebPage',
     '@id': `${siteUrl}/contact/#page`,
     name: 'Contact Roy Snehasish',
     description: 'Contact form for freelance web development services.',
     author: { '@id': `${siteUrl}#person` },
-    mainEntity: {
-      '@type': 'Person',
-      '@id': `${siteUrl}#person`,
-      name: 'Roy Snehasish',
-      email: '[REPLACE: contact@email.com]',
-      url: siteUrl
-    }
+    publisher: { '@id': `${siteUrl}#person` }
   }
 ];
 ---
@@ -30,18 +24,19 @@ const jsonLd = [
   currentPage="contact"
   canonicalPath="/contact/"
   jsonLd={jsonLd}
+  noIndex={true}
 >
   <!-- Hero -->
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/contact/","name":"Contact"}}]}'>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol role="list">
           <li><a href="/">Home</a></li>
           <li aria-current="page">Contact</li>
         </ol>
       </nav>
       <h1 id="page-title">Let's Work Together</h1>
-      <p class="page-description">Tell me what you're building or what's broken. I'll reply within 24 hours on weekdays with an honest assessment and next steps.</p>
+      <p class="page-description">Tell me what you're building or what's broken. I'll reply within 24 hours with a clear next step.</p>
     </div>
   </section>
 
@@ -193,12 +188,12 @@ const jsonLd = [
 
             <div class="contact-method">
               <div class="contact-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
               <div>
-                <h4>Email</h4>
-                <a href="mailto:[REPLACE: contact@email.com]" class="contact-link">[REPLACE: contact@email.com]</a>
-                <p class="contact-note">Best for detailed inquiries</p>
+                <h4>Contact Form</h4>
+                <a href="#contact-form" class="contact-link">Use the form on this page</a>
+                <p class="contact-note">Messages arrive in my inbox — I reply by email</p>
               </div>
             </div>
 
@@ -209,7 +204,7 @@ const jsonLd = [
               <div>
                 <h4>Fiverr</h4>
                 <a href="https://www.fiverr.com/roysnehasish" target="_blank" rel="noopener noreferrer" class="contact-link">fiverr.com/roysnehasish</a>
-                <p class="contact-note">Verified Pro seller · Secure payments</p>
+                <p class="contact-note">Order directly with secure payments</p>
               </div>
             </div>
 
@@ -228,7 +223,7 @@ const jsonLd = [
 
             <h4>What Happens After You Contact Me</h4>
             <ol class="process-mini" role="list">
-              <li><strong>Reply:</strong> I respond within 24h on weekdays</li>
+              <li><strong>Reply:</strong> I respond within 24 hours on weekdays</li>
               <li><strong>Scope:</strong> 15–30 min call or async clarification</li>
               <li><strong>Quote:</strong> Fixed price, clear deliverables, timeline</li>
               <li><strong>Start:</strong> Deposit (50%), then I begin work</li>
@@ -251,8 +246,16 @@ const jsonLd = [
               <p>I prefer fixed-price for clarity. For ongoing work, monthly retainers are available.</p>
             </details>
             <details>
-              <summary>What if I'm not technical?</summary>
-              <p>No problem. I explain things in plain language and handle the technical decisions.</p>
+              <summary>Do you offer a warranty or guarantee?</summary>
+              <p>I guarantee the delivered work matches the agreed scope and is free of bugs I introduced for the support period (14–30 days). If a bug I fixed reappears due to my error, I fix it free.</p>
+            </details>
+            <details>
+              <summary>What won't you do?</summary>
+              <p>I don't take on: Wix/Squarespace/Shopify builds (WordPress only), pure design work (I implement designs), adult/gambling/crypto projects, unrealistic deadlines (< 1 week), or work without a written agreement.</p>
+            </details>
+            <details>
+              <summary>Can you work with my existing team or agency?</summary>
+              <p>Yes. I regularly subcontract for agencies and collaborate with in-house teams. I follow your Git workflow and code review process.</p>
             </details>
           </div>
         </aside>
@@ -456,7 +459,6 @@ const jsonLd = [
 </style>
 
 <script>
-  // Check for success redirect from Netlify
   document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('success') === 'true') {
@@ -465,7 +467,6 @@ const jsonLd = [
       if (form && success) {
         form.hidden = true;
         success.hidden = false;
-        // Clean URL
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     }

@@ -37,7 +37,6 @@ const {
   noIndex = false,
 } = Astro.props;
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
 const fullTitle = canonicalPath === '/' ? title : `${title} | Roy Snehasish`;
 ---
 
@@ -45,9 +44,9 @@ const fullTitle = canonicalPath === '/' ? title : `${title} | Roy Snehasish`;
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
 
     <SEO
       title={fullTitle}
@@ -75,29 +74,14 @@ const fullTitle = canonicalPath === '/' ? title : `${title} | Roy Snehasish`;
 
     <Footer />
 
-    <!-- Theme toggle (optional) -->
     <script is:inline>
-      // Respect system preference, no localStorage (privacy-friendly)
+      // Respect system colour scheme (privacy-friendly, no stored preference)
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const applyTheme = (isDark: boolean) => {
+      const applyTheme = (isDark) => {
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       };
       applyTheme(mediaQuery.matches);
       mediaQuery.addEventListener('change', (e) => applyTheme(e.matches));
-    </script>
-
-    <!-- Netlify Forms spam protection (honeypot is in form) -->
-    <script is:inline>
-      // Simple form enhancement - show loading state
-      document.querySelectorAll('form[data-netlify="true"]').forEach(form => {
-        form.addEventListener('submit', () => {
-          const submitBtn = form.querySelector('button[type="submit"]');
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-          }
-        });
-      });
     </script>
   </body>
 </html>

@@ -2,9 +2,9 @@
 // FAQ Page
 import Layout from '../../layouts/Layout.astro';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
 const title = 'FAQ | Roy Snehasish';
-const description = 'Answers to common questions about my freelance web development services: pricing, revisions, access/security, payment terms, post-delivery support, and what I don\'t do.';
+const description = 'Answers to common questions about my freelance web development services: pricing, revisions, access/security, payment terms, post-delivery support, and what I won\'t do.';
 
 const jsonLd = [
   {
@@ -90,7 +90,7 @@ const jsonLd = [
   <!-- Hero -->
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/faq/","name":"FAQ"}}]}'>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol role="list">
           <li><a href="/">Home</a></li>
           <li aria-current="page">FAQ</li>
@@ -184,7 +184,6 @@ const jsonLd = [
               <li>Adult, gambling, or crypto/token projects</li>
               <li>Projects with unrealistic deadlines (< 1 week for anything substantial)</li>
               <li>Work without a written agreement/scope document</li>
-              <li>White-label work where I can't be credited (I'm open to discussion on this)</li>
             </ul>
           </div>
         </article>
@@ -213,7 +212,7 @@ const jsonLd = [
               <li>Matches the agreed scope</li>
               <li>Is free of bugs <em>I introduced</em> for the support period (14–30 days)</li>
             </ul>
-            <p><strong>I don't guarantee business outcomes</strong> (traffic, conversions, revenue) — those depend on factors outside my control (marketing, product-market fit, competition, etc.).</p>
+            <p><strong>I don't guarantee business outcomes</strong> (traffic, conversions, revenue) — those depend on factors outside my control.</p>
             <p>If a bug I fixed reappears due to my error, I fix it free during the support period.</p>
           </div>
         </article>

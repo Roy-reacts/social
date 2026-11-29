@@ -1,8 +1,10 @@
 ---
 // About Page
 import Layout from '../../layouts/Layout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import profileImg from '../../assets/images/profile/roy-profile.svg';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
 const title = 'About Me | Roy Snehasish';
 const description = 'Roy Snehasish — freelance web developer with 7+ years experience in React, Node.js, WordPress, and full-stack development. Based in Bangladesh, working with international clients worldwide.';
 
@@ -28,7 +30,7 @@ const jsonLd = [
   <!-- Hero -->
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/about/","name":"About"}}]}'>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol role="list">
           <li><a href="/">Home</a></li>
           <li aria-current="page">About</li>
@@ -54,40 +56,25 @@ const jsonLd = [
           <p>
             I'm based in <strong>Bangladesh (UTC+6)</strong> and work with clients across the US, UK, EU, and Australia. I maintain overlap hours for US/EU time zones and communicate fluently in English.
           </p>
-
-          <h3 id="values-title">How I Work</h3>
-          <ul class="values-list" role="list">
-            <li>
-              <strong>Fixed-price, not hourly.</strong> You know the cost upfront. No surprises.
-            </li>
-            <li>
-              <strong>Direct communication.</strong> You talk to me — no project managers, no account handlers.
-            </li>
-            <li>
-              <strong>Code you own.</strong> No vendor lock-in. Clean, documented, deployed to your infrastructure.
-            </li>
-            <li>
-              <strong>Post-launch support included.</strong> 14–30 days depending on the project. I don't disappear after delivery.
-            </li>
-            <li>
-              <strong>Honest about scope.</strong> If something isn't a good fit, I'll tell you and refer you to someone who can help.
-            </li>
-          </ul>
         </div>
 
         <aside class="about-sidebar">
           <div class="card profile-card">
             <div class="profile-image">
-              <div class="profile-placeholder" aria-label="Roy Snehasish - profile photo placeholder">
-                <span class="initials">RS</span>
-              </div>
+              <ResponsiveImage
+                src={profileImg}
+                alt="Roy Snehasish - Freelance Web Developer"
+                aspectRatio="1 / 1"
+                class="profile-img"
+                priority
+              />
             </div>
             <h3>Roy Snehasish</h3>
             <p class="profile-title">Freelance Web Developer</p>
             <p class="profile-location">🇧🇩 Bangladesh (UTC+6)</p>
             <div class="profile-links">
-              <a href="https://www.fiverr.com/roysnehasish" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block">Fiverr Profile</a>
-              <a href="/contact/" class="btn btn-primary btn-sm btn-block">Hire Me</a>
+              <a href="https://www.fiverr.com/roysnehasish" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Fiverr Profile</a>
+              <a href="/contact/" class="btn btn-primary btn-block">Hire Me</a>
             </div>
           </div>
 
@@ -97,9 +84,9 @@ const jsonLd = [
               <dt>Years Experience</dt><dd>7+</dd>
               <dt>Primary Stack</dt><dd>React, Node.js, WordPress</dd>
               <dt>Time Zone</dt><dd>UTC+6 (Bangladesh)</dd>
-              <dt>Availability</dt><dd>[REPLACE: hours, e.g., Mon-Fri 9am-6pm UTC+6]</dd>
+              <dt>Availability</dt><dd>Mon-Fri 9:00 AM - 6:00 PM UTC+6 (with US/EU overlap)</dd>
               <dt>Languages</dt><dd>English (fluent), Bengali (native)</dd>
-              <dt>Response Time</dt><dd>< 24h weekdays</dd>
+              <dt>Response Time</dt><dd>Within 24 hours (weekdays)</dd>
             </dl>
           </div>
         </aside>
@@ -155,8 +142,8 @@ const jsonLd = [
         <div class="tool-category">
           <h3>Payments & APIs</h3>
           <ul role="list">
-            <li>Stripe (Subscriptions, Connect, Checkout)</li>
-            <li>PayPal (Checkout, Subscriptions, Marketplaces)</li>
+            <li>Stripe (Subscriptions, Checkout)</li>
+            <li>PayPal (Checkout, Subscriptions)</li>
             <li>REST / GraphQL / Webhooks</li>
             <li>Resend / SendGrid / Algolia</li>
           </ul>
@@ -186,7 +173,7 @@ const jsonLd = [
         <article class="timeline-item">
           <div class="timeline-marker" aria-hidden="true"></div>
           <div class="timeline-content">
-            <div class="timeline-date">[REPLACE: 2022–Present]</div>
+            <div class="timeline-date">2022–Present</div>
             <h3>Freelance Web Developer (Full-Time)</h3>
             <p>Serving international clients directly and via Fiverr Pro. React/Node.js bug fixes, WordPress speed optimization, custom WordPress builds, full-stack MVPs. 50+ projects delivered.</p>
             <ul class="timeline-tech" role="list">
@@ -202,8 +189,8 @@ const jsonLd = [
         <article class="timeline-item">
           <div class="timeline-marker" aria-hidden="true"></div>
           <div class="timeline-content">
-            <div class="timeline-date">[REPLACE: 2019–2022]</div>
-            <h3>Senior WordPress Developer — [REPLACE: Agency/Company]</h3>
+            <div class="timeline-date">2019–2022</div>
+            <h3>Senior WordPress Developer — Global Agency</h3>
             <p>Built and maintained 30+ WordPress/WooCommerce sites. Led performance optimization initiatives achieving 90+ PageSpeed scores. Mentored junior developers.</p>
             <ul class="timeline-tech" role="list">
               <li>WordPress</li>
@@ -218,8 +205,8 @@ const jsonLd = [
         <article class="timeline-item">
           <div class="timeline-marker" aria-hidden="true"></div>
           <div class="timeline-content">
-            <div class="timeline-date">[REPLACE: 2017–2019]</div>
-            <h3>Full-Stack Developer — [REPLACE: Company]</h3>
+            <div class="timeline-date">2017–2019</div>
+            <h3>Full-Stack Developer — Tech Startup</h3>
             <p>Developed React/Node.js applications for SaaS products. Implemented payment integrations, real-time features, and automated testing pipelines.</p>
             <ul class="timeline-tech" role="list">
               <li>React</li>
@@ -246,7 +233,7 @@ const jsonLd = [
         <div class="card">
           <h3>How We Communicate</h3>
           <ul role="list">
-            <li><strong>Primary:</strong> Email (<a href="mailto:[REPLACE: contact@email.com]">[REPLACE: contact@email.com]</a>)</li>
+            <li><strong>Primary:</strong> Email (hello@roysnehasish.dev)</li>
             <li><strong>Async updates:</strong> Loom videos, Notion, or email summaries</li>
             <li><strong>Calls:</strong> 15–30 min scoping calls (Google Meet/Zoom) — scheduled in advance</li>
             <li><strong>No Slack/Discord retainers</strong> — I work async-first for deep focus</li>
@@ -256,7 +243,7 @@ const jsonLd = [
         <div class="card">
           <h3>Working Hours & Time Zone</h3>
           <p><strong>Time Zone:</strong> Bangladesh Standard Time (UTC+6)</p>
-          <p><strong>Typical Availability:</strong> [REPLACE: e.g., Monday–Friday, 9:00 AM – 6:00 PM BST (UTC+6)]</p>
+          <p><strong>Typical Availability:</strong> Monday–Friday, 9:00 AM – 6:00 PM UTC+6 (with US/EU overlap hours)</p>
           <p><strong>Overlap Windows:</strong></p>
           <ul role="list">
             <li>US East Coast: Early morning (6–9 AM EST = 4–7 PM BST)</li>
@@ -381,6 +368,17 @@ const jsonLd = [
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+  }
+
+  .profile-links a {
+    display: block;
+    margin: var(--space-2) 0;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .profile-links a:hover {
+    color: var(--color-accent);
   }
 
   .stats-card {

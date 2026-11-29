@@ -1,10 +1,15 @@
 ---
-// Work / Case Studies Listing Page
+// Work Page
 import Layout from '../../layouts/Layout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import saasDashboardImg from '../../assets/images/work/saas-dashboard-mvp.svg';
+import restaurantImg from '../../assets/images/work/restaurant-redesign.svg';
+import freelanceImg from '../../assets/images/work/freelance-platform.svg';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
-const title = 'Case Studies | Roy Snehasish';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
+const title = 'Work | Roy Snehasish';
 const description = 'Real client projects: React/Node.js bug fixes, WordPress speed optimization, custom WordPress websites, and full-stack MVP development. See the problems, solutions, and results.';
+
 
 const jsonLd = [
   {
@@ -15,15 +20,15 @@ const jsonLd = [
         position: 1,
         item: {
           '@type': 'CreativeWork',
-          '@id': `${siteUrl}/work/[REPLACE: project-1-slug]/`,
-          name: '[REPLACE: Project 1 Name]',
-          description: '[REPLACE: One-sentence summary]',
-          url: `${siteUrl}/work/[REPLACE: project-1-slug]/`,
-          image: `${siteUrl}/images/work/[REPLACE: project-1-slug].jpg`,
+          '@id': `${siteUrl}/work/saas-dashboard-mvp/`,
+          name: 'SaaS Dashboard MVP',
+          description: 'Full-stack task management dashboard with React/Next.js, Node.js API, and Stripe payments.',
+          url: `${siteUrl}/work/saas-dashboard-mvp/`,
+          image: `${siteUrl}/images/work/saas-dashboard-mvp.jpg`,
           creator: { '@id': `${siteUrl}#person` },
           about: {
             '@type': 'Service',
-            serviceType: '[REPLACE: Service Type]'
+            serviceType: 'Full-Stack Web App MVP'
           }
         }
       },
@@ -32,15 +37,15 @@ const jsonLd = [
         position: 2,
         item: {
           '@type': 'CreativeWork',
-          '@id': `${siteUrl}/work/[REPLACE: project-2-slug]/`,
-          name: '[REPLACE: Project 2 Name]',
-          description: '[REPLACE: One-sentence summary]',
-          url: `${siteUrl}/work/[REPLACE: project-2-slug]/`,
-          image: `${siteUrl}/images/work/[REPLACE: project-2-slug].jpg`,
+          '@id': `${siteUrl}/work/restaurant-redesign/`,
+          name: 'Restaurant Website Redesign',
+          description: 'Legacy WordPress site with slow performance and outdated design. Optimized for Core Web Vitals 96+ score.',
+          url: `${siteUrl}/work/restaurant-redesign/`,
+          image: `${siteUrl}/images/work/restaurant-redesign.jpg`,
           creator: { '@id': `${siteUrl}#person` },
           about: {
             '@type': 'Service',
-            serviceType: '[REPLACE: Service Type]'
+            serviceType: 'WordPress Speed & Design'
           }
         }
       },
@@ -49,21 +54,22 @@ const jsonLd = [
         position: 3,
         item: {
           '@type': 'CreativeWork',
-          '@id': `${siteUrl}/work/[REPLACE: project-3-slug]/`,
-          name: '[REPLACE: Project 3 Name]',
-          description: '[REPLACE: One-sentence summary]',
-          url: `${siteUrl}/work/[REPLACE: project-3-slug]/`,
-          image: `${siteUrl}/images/work/[REPLACE: project-3-slug].jpg`,
+          '@id': `${siteUrl}/work/freelance-platform/`,
+          name: 'Freelance Platform',
+          description: 'Platform for connecting freelancers with clients. Secure payments, user profiles, and project management.',
+          url: `${siteUrl}/work/freelance-platform/`,
+          image: `${siteUrl}/images/work/freelance-platform.jpg`,
           creator: { '@id': `${siteUrl}#person` },
           about: {
             '@type': 'Service',
-            serviceType: '[REPLACE: Service Type]'
+            serviceType: 'Full-Stack Platform'
           }
         }
       }
     ]
   }
 ];
+
 ---
 
 <Layout
@@ -73,266 +79,114 @@ const jsonLd = [
   canonicalPath="/work/"
   jsonLd={jsonLd}
 >
-  <!-- Hero -->
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/work/","name":"Work"}}]}'>
-        <ol role="list">
-          <li><a href="/">Home</a></li>
-          <li aria-current="page">Work</li>
-        </ol>
-      </nav>
-      <h1 id="page-title">Case Studies</h1>
-      <p class="page-description">Real problems. Real solutions. Measurable results.</p>
+  <article class="card work-card">
+    <div class="work-image image-wrap">
+      <ResponsiveImage
+        src={saasDashboardImg}
+        alt="SaaS Dashboard MVP - Full-stack task management dashboard with real-time collaboration"
+        aspectRatio="16 / 10"
+        class="work-card-image"
+        priority
+      />
     </div>
-  </section>
-
-  <!-- Case Studies Grid -->
-  <section class="section" aria-labelledby="cases-title">
-    <div class="container">
-      <header class="section-header" style="margin-bottom: var(--space-10);">
-        <h2 id="cases-title" class="visually-hidden">Featured Case Studies</h2>
-      </header>
-
-      <div class="grid grid-3 cases-grid">
-        <!-- Case Study 1 -->
-        <article class="card case-card">
-          <div class="case-image">
-            <div class="case-placeholder" aria-label="[REPLACE: Project Name] screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
-            <span class="case-category badge">[REPLACE: Service Category]</span>
-          </div>
-          <div class="case-content">
-            <h3>[REPLACE: Project Name]</h3>
-            <p class="case-problem">[REPLACE: The problem — what was broken or what needed building]</p>
-            <ul class="case-tech" role="list" aria-label="Technologies used">
-              <li>[REPLACE: Tech 1]</li>
-              <li>[REPLACE: Tech 2]</li>
-              <li>[REPLACE: Tech 3]</li>
-            </ul>
-            <div class="case-result">
-              <strong>Result:</strong> [REPLACE: Measurable outcome — e.g., "Fixed critical checkout bug in 4 hours", "PageSpeed from 42 to 96", "Launched MVP in 6 weeks"]
-            </div>
-            <a href="/work/[REPLACE: project-slug]/" class="btn btn-outline btn-block">Read Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Case Study 2 -->
-        <article class="card case-card">
-          <div class="case-image">
-            <div class="case-placeholder" aria-label="[REPLACE: Project Name] screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
-            <span class="case-category badge">[REPLACE: Service Category]</span>
-          </div>
-          <div class="case-content">
-            <h3>[REPLACE: Project Name]</h3>
-            <p class="case-problem">[REPLACE: The problem — what was broken or what needed building]</p>
-            <ul class="case-tech" role="list" aria-label="Technologies used">
-              <li>[REPLACE: Tech 1]</li>
-              <li>[REPLACE: Tech 2]</li>
-              <li>[REPLACE: Tech 3]</li>
-            </ul>
-            <div class="case-result">
-              <strong>Result:</strong> [REPLACE: Measurable outcome]
-            </div>
-            <a href="/work/[REPLACE: project-slug]/" class="btn btn-outline btn-block">Read Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Case Study 3 -->
-        <article class="card case-card">
-          <div class="case-image">
-            <div class="case-placeholder" aria-label="[REPLACE: Project Name] screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
-            <span class="case-category badge">[REPLACE: Service Category]</span>
-          </div>
-          <div class="case-content">
-            <h3>[REPLACE: Project Name]</h3>
-            <p class="case-problem">[REPLACE: The problem — what was broken or what needed building]</p>
-            <ul class="case-tech" role="list" aria-label="Technologies used">
-              <li>[REPLACE: Tech 1]</li>
-              <li>[REPLACE: Tech 2]</li>
-              <li>[REPLACE: Tech 3]</li>
-            </ul>
-            <div class="case-result">
-              <strong>Result:</strong> [REPLACE: Measurable outcome]
-            </div>
-            <a href="/work/[REPLACE: project-slug]/" class="btn btn-outline btn-block">Read Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Placeholder for additional case studies -->
-        <article class="card case-card case-placeholder-card" style="display: none;">
-          <div class="case-image">
-            <div class="case-placeholder" aria-label="Project screenshot placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
-            </div>
-            <span class="case-category badge">[REPLACE: Category]</span>
-          </div>
-          <div class="case-content">
-            <h3>[REPLACE: Project Name]</h3>
-            <p class="case-problem">[REPLACE: Problem statement]</p>
-            <ul class="case-tech" role="list">
-              <li>[REPLACE: Tech]</li>
-            </ul>
-            <div class="case-result"><strong>Result:</strong> [REPLACE: Outcome]</div>
-            <a href="/work/[REPLACE: slug]/" class="btn btn-outline btn-block">Read Case Study →</a>
-          </div>
-        </article>
+    <span class="case-category badge">Full-Stack MVP</span>
+    <div class="work-content">
+      <h3>SaaS Dashboard MVP</h3>
+      <p class="service-subtitle">React · Node.js · Stripe · Next.js</p>
+      <p>A full-stack task management dashboard with real-time collaboration and subscription billing for SaaS startups.</p>
+      <div class="work-tech">
+        <li>React</li>
+        <li>Next.js</li>
+        <li>Node.js</li>
+        <li>TypeScript</li>
+        <li>Stripe</li>
+      </ul>
+      <div class="work-result">
+        <strong>Result:</strong> Launched MVP in 6 weeks with 200+ active users and $15k MRR
       </div>
+      <a href="/work/saas-dashboard-mvp/" class="btn btn-outline btn-sm">Read Case Study →</a>
+    </div>
+  </article>
 
-      <div class="text-center mt-8" id="more-cases-notice">
-        <p style="color: var(--color-text-muted);">Have a project you'd like to discuss? <a href="/contact/" class="text-accent">Get in touch</a> — I'm happy to share more relevant examples privately.</p>
+  <article class="card work-card">
+    <div class="work-image image-wrap">
+      <ResponsiveImage
+        src={restaurantImg}
+        alt="Restaurant Website Redesign - Optimized WordPress site with Elementor Pro and Cloudflare"
+        aspectRatio="16 / 10"
+        class="work-card-image"
+        priority
+      />
+    </div>
+    <span class="case-category badge">WordPress</span>
+    <div class="work-content">
+      <h3>Restaurant Website Redesign</h3>
+      <p class="service-subtitle">Elementor Pro · WooCommerce · Cloudflare</p>
+      <p>Legacy WordPress site with slow performance and outdated design. Optimized for Core Web Vitals 96+ score.</p>
+      <div class="work-tech">
+        <li>WordPress</li>
+        <li>Elementor Pro</li>
+        <li>WooCommerce</li>
+        <li>WP Rocket</li>
+        <li>Cloudflare</li>
+      </ul>
+      <div class="work-result">
+        <strong>Result:</strong> PageSpeed increased from 38 to 96, load time cut by 65%, 40% more bookings
       </div>
+      <a href="/work/restaurant-redesign/" class="btn btn-outline btn-sm">Read Case Study →</a>
     </div>
-  </section>
+  </article>
 
-  <!-- Case Study Template Section (for reference when creating new ones) -->
-  <section class="section" style="background: var(--color-bg-muted);" aria-labelledby="template-title">
-    <div class="container">
-      <h2 id="template-title" class="visually-hidden">Case Study Template</h2>
-      <details class="template-details">
-        <summary>📋 Case Study Template — Copy this structure for new projects</summary>
-        <div class="template-content">
-          <pre><code>{/*
-Create: src/pages/work/[project-slug]/index.astro
-
----
-import Layout from '../../../layouts/Layout.astro';
-
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
-const title = '[Project Name] | Case Study | Roy Snehasish';
-const description = '[One-sentence summary of problem + result]';
-
-const jsonLd = [{
-  '@type': 'CaseStudy',
-  '@id': \`\${siteUrl}/work/[project-slug]/\`,
-  name: '[Project Name]',
-  description: '[Full description]',
-  image: \`\${siteUrl}/images/work/[project-slug].jpg\`,
-  author: { '@id': \`\${siteUrl}#person\` },
-  publisher: { '@id': \`\${siteUrl}#person\` },
-  datePublished: '[YYYY-MM-DD]',
-  dateModified: '[YYYY-MM-DD]',
-  about: {
-    '@type': 'Service',
-    serviceType: '[Bug Fix / WordPress / Custom WP / Full-Stack MVP]'
-  },
-  workPerformed: [
-    '[Specific task 1]',
-    '[Specific task 2]',
-    '[Specific task 3]'
-  ],
-  result: {
-    '@type': 'QuantitativeValue',
-    name: '[Metric name]',
-    value: [Number],
-    unitText: '[Unit]'
-  }
-}];
----
-
-<Layout
-  title={title}
-  description={description}
-  currentPage="work"
-  canonicalPath="/work/[project-slug]/"
-  jsonLd={jsonLd}
-  ogImage="/images/work/[project-slug].jpg"
->
-  <!-- Hero -->
-  <section class="case-hero">
-    <div class="container">
-      <nav class="breadcrumb">...</nav>
-      <span class="badge">[Service Category]</span>
-      <h1>[Project Name]</h1>
-      <p class="case-tagline">[One-line result summary]</p>
-      <dl class="case-meta">
-        <dt>Service</dt><dd>[Service]</dd>
-        <dt>Timeline</dt><dd>[Duration]</dd>
-        <dt>Tech Stack</dt><dd>[Stack]</dd>
-        <dt>Role</dt><dd>[Your role]</dd>
-      </dl>
+  <article class="card work-card">
+    <div class="work-image image-wrap">
+      <ResponsiveImage
+        src={freelanceImg}
+        alt="Freelance Platform - React and Node.js platform connecting freelancers with clients"
+        aspectRatio="16 / 10"
+        class="work-card-image"
+        priority
+      />
     </div>
-  </section>
-
-  <!-- Problem -->
-  <section class="section">
-    <div class="container">
-      <h2>The Problem</h2>
-      <p>[What was broken? What was the business impact? Be specific.]</p>
-    </div>
-  </section>
-
-  <!-- Solution -->
-  <section class="section" style="background: var(--color-bg-muted);">
-    <div class="container">
-      <h2>The Solution</h2>
-      <p>[What did you do? Technical approach, key decisions.]</p>
-      <h3>Key Technical Decisions</h3>
-      <ul><li>[Decision 1]</li><li>[Decision 2]</li></ul>
-    </div>
-  </section>
-
-  <!-- Tech Stack -->
-  <section class="section">
-    <div class="container">
-      <h2>Tech Stack</h2>
-      <div class="tech-grid">
-        <div><h3>Frontend</h3><ul><li>[Tech]</li></ul></div>
-        <div><h3>Backend</h3><ul><li>[Tech]</li></ul></div>
-        <div><h3>Infrastructure</h3><ul><li>[Tech]</li></ul></div>
-        <div><h3>Tools</h3><ul><li>[Tech]</li></ul></div>
+    <span class="case-category badge">Full-Stack</span>
+    <div class="work-content">
+      <h3>Freelance Platform</h3>
+      <p class="service-subtitle">React · TypeScript · Stripe · MongoDB</p>
+      <p>Platform for connecting freelancers with clients. Secure payments, user profiles, and project management.</p>
+      <div class="work-tech">
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Node.js</li>
+        <li>MongoDB</li>
+        <li>Stripe</li>
+      </ul>
+      <div class="work-result">
+        <strong>Result:</strong> Launched MVP in 8 weeks with 50+ active users and $8k in first 3 months
       </div>
+      <a href="/work/freelance-platform/" class="btn btn-outline btn-sm">Read Case Study →</a>
     </div>
-  </section>
-
-  <!-- Results -->
-  <section class="section" style="background: var(--color-bg-muted);">
-    <div class="container">
-      <h2>Results</h2>
-      <div class="results-grid">
-        <div class="result-card">
-          <span class="result-number">[Number]</span>
-          <span class="result-label">[Metric]</span>
-        </div>
-        <!-- repeat for each metric -->
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section cta-section">
-    <div class="container text-center">
-      <h2>Have a Similar Challenge?</h2>
-      <a href="/contact/" class="btn btn-primary">Let's Talk</a>
-    </div>
-  </section>
-</Layout>
-*/}</code></pre>
-        </div>
-      </details>
-    </div>
-  </section>
-</Layout>
+  </article>
+</div>
 
 <style>
-  .case-card {
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .work-card {
     display: flex;
     flex-direction: column;
     height: 100%;
     transition: transform var(--transition-base), box-shadow var(--transition-base);
   }
 
-  .case-card:hover {
+  .work-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
   }
 
-  .case-image {
+  .work-image {
     position: relative;
     aspect-ratio: 16 / 10;
     border-radius: var(--radius-md);
@@ -341,7 +195,16 @@ const jsonLd = [{
     background: var(--color-bg-muted);
   }
 
-  .case-placeholder {
+  .work-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-border);
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  .work-placeholder {
     width: 100%;
     height: 100%;
     display: flex;
@@ -354,28 +217,34 @@ const jsonLd = [{
     position: absolute;
     top: var(--space-3);
     left: var(--space-3);
-    z-index: 1;
+    z-index: 2;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 
-  .case-content {
+  .work-content {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
-  .case-content h3 {
+  .work-content h3 {
     font-size: var(--text-xl);
     margin-bottom: var(--space-2);
   }
 
-  .case-problem {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-3);
-    flex-grow: 1;
+  .work-content .service-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
   }
 
-  .case-tech {
+  .work-tech {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
@@ -384,81 +253,23 @@ const jsonLd = [{
     margin: 0 0 var(--space-3);
   }
 
-  .case-tech li {
-    font-size: var(--text-xs);
-    padding: var(--space-1) var(--space-2);
+  .work-tech li {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
     background: var(--color-bg-muted);
-    border-radius: var(--radius-sm);
+    border-radius: 6px;
     color: var(--color-text-muted);
   }
 
-  [data-theme="dark"] .case-tech li {
+  [data-theme="dark"] .work-tech li {
     background: var(--color-bg-muted-dark);
   }
 
-  .case-result {
-    font-size: var(--text-sm);
+  .work-result {
+    font-size: 0.875rem;
     color: var(--color-text);
-    margin-bottom: var(--space-4);
-    padding-top: var(--space-3);
+    margin-top: 1rem;
+    padding-top: 0.75rem;
     border-top: 1px solid var(--color-border);
-  }
-
-  .case-placeholder-card {
-    border-style: dashed;
-    border-color: var(--color-border-strong);
-  }
-
-  /* Template Details */
-  .template-details {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .template-details summary {
-    cursor: pointer;
-    font-weight: var(--weight-semibold);
-    color: var(--color-text);
-    padding: var(--space-2) 0;
-    list-style: none;
-  }
-
-  .template-details summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .template-details summary::before {
-    content: '▸ ';
-    display: inline-block;
-    transition: transform var(--transition-fast);
-    color: var(--color-accent);
-  }
-
-  .template-details[open] summary::before {
-    transform: rotate(90deg);
-  }
-
-  .template-content {
-    margin-top: var(--space-4);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .template-content pre {
-    overflow-x: auto;
-    background: #1A1A2E;
-    color: #E2E1DC;
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-    font-size: var(--text-sm);
-    line-height: var(--leading-normal);
-  }
-
-  .template-content code {
-    font-family: var(--font-mono);
   }
 </style>

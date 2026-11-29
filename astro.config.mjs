@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// [REPLACE: your-domain.com] — Update this when you add a custom domain
-const SITE_URL = 'https://[REPLACE: your-domain.com]';
+const SITE_URL = import.meta.env.SITE_URL || 'https://example.com';
 
 export default defineConfig({
   site: SITE_URL,
@@ -31,6 +30,11 @@ export default defineConfig({
           drop_debugger: true,
         },
       },
+    },
+  },
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
     },
   },
 });

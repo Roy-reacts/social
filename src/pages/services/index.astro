@@ -2,7 +2,7 @@
 // Services Page
 import Layout from '../../layouts/Layout.astro';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
 const title = 'Services & Pricing | Roy Snehasish';
 const description = 'Transparent pricing for React/Node.js bug fixes, WordPress fixes & speed optimization, custom WordPress websites (Elementor/WooCommerce), and full-stack web app MVPs. Fixed-price quotes, clear timelines.';
 
@@ -25,7 +25,7 @@ const jsonLd = [
             '@type': 'Offer',
             name: 'Bug Fix Package',
             priceCurrency: 'USD',
-            price: '[REPLACE: price]',
+            price: '150',
             availability: 'https://schema.org/InStock'
           }
         }
@@ -45,7 +45,7 @@ const jsonLd = [
             '@type': 'Offer',
             name: 'WordPress Fix Package',
             priceCurrency: 'USD',
-            price: '[REPLACE: price]',
+            price: '200',
             availability: 'https://schema.org/InStock'
           }
         }
@@ -65,7 +65,7 @@ const jsonLd = [
             '@type': 'Offer',
             name: 'Custom WordPress Package',
             priceCurrency: 'USD',
-            price: '[REPLACE: price]',
+            price: '1200',
             availability: 'https://schema.org/InStock'
           }
         }
@@ -85,7 +85,7 @@ const jsonLd = [
             '@type': 'Offer',
             name: 'Full-Stack MVP Package',
             priceCurrency: 'USD',
-            price: '[REPLACE: price]',
+            price: '3500',
             availability: 'https://schema.org/InStock'
           }
         }
@@ -105,7 +105,7 @@ const jsonLd = [
   <!-- Hero -->
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/services/","name":"Services"}}]}'>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol role="list">
           <li><a href="/">Home</a></li>
           <li aria-current="page">Services</li>
@@ -153,7 +153,7 @@ const jsonLd = [
             <div class="pricing-cards">
               <article class="pricing-card">
                 <h4>Single Bug Fix</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$150</span></div>
                 <ul role="list">
                   <li>One isolated bug</li>
                   <li>1–2 business days</li>
@@ -162,7 +162,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card featured">
                 <h4>Bug Sprint</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$300</span></div>
                 <ul role="list">
                   <li>Up to 5 related bugs</li>
                   <li>3–5 business days</li>
@@ -171,7 +171,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card">
                 <h4>Retainer (Monthly)</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span>/mo</div>
+                <div class="price">From <span class="amount">$500</span>/mo</div>
                 <ul role="list">
                   <li>Ongoing bug fixes</li>
                   <li>Guaranteed response < 24h</li>
@@ -194,7 +194,7 @@ const jsonLd = [
               <dt>Typical delivery</dt>
               <dd>1–3 business days</dd>
               <dt>Starting from</dt>
-              <dd>$[REPLACE: price]</dd>
+              <dd>$150</dd>
               <dt>Includes</dt>
               <dd>Root cause report, fix, testing, 14-day support</dd>
             </dl>
@@ -244,7 +244,7 @@ const jsonLd = [
             <div class="pricing-cards">
               <article class="pricing-card">
                 <h4>Emergency Fix</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$200</span></div>
                 <ul role="list">
                   <li>Critical error / WSOD</li>
                   <li>Same-day / next-day</li>
@@ -253,7 +253,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card featured">
                 <h4>Speed Optimization</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$350</span></div>
                 <ul role="list">
                   <li>Full Core Web Vitals audit</li>
                   <li>2–3 business days</li>
@@ -262,7 +262,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card">
                 <h4>Monthly Care Plan</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span>/mo</div>
+                <div class="price">From <span class="amount">$100</span>/mo</div>
                 <ul role="list">
                   <li>Updates, backups, monitoring</li>
                   <li>Priority emergency support</li>
@@ -285,7 +285,7 @@ const jsonLd = [
               <dt>Typical delivery</dt>
               <dd>1–3 business days</dd>
               <dt>Starting from</dt>
-              <dd>$[REPLACE: price]</dd>
+              <dd>$200</dd>
               <dt>Includes</dt>
               <dd>Fix, optimization, security check, 14-day support</dd>
             </dl>
@@ -336,7 +336,7 @@ const jsonLd = [
             <div class="pricing-cards">
               <article class="pricing-card">
                 <h4>Business Site (5–10 pages)</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$1,200</span></div>
                 <ul role="list">
                   <li>Home, About, Services, Contact + blog</li>
                   <li>2–3 weeks</li>
@@ -345,7 +345,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card featured">
                 <h4>WooCommerce Store</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$2,000</span></div>
                 <ul role="list">
                   <li>Up to 50 products, payments, shipping</li>
                   <li>3–4 weeks</li>
@@ -354,7 +354,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card">
                 <h4>Complex / Custom</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$3,500</span></div>
                 <ul role="list">
                   <li>Membership, LMS, multi-vendor, etc.</li>
                   <li>4–8 weeks</li>
@@ -377,7 +377,7 @@ const jsonLd = [
               <dt>Typical delivery</dt>
               <dd>2–4 weeks</dd>
               <dt>Starting from</dt>
-              <dd>$[REPLACE: price]</dd>
+              <dd>$1,200</dd>
               <dt>Includes</dt>
               <dd>Design build, SEO, performance, training, 30-day support</dd>
             </dl>
@@ -430,7 +430,7 @@ const jsonLd = [
             <div class="pricing-cards">
               <article class="pricing-card">
                 <h4>SaaS Starter</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$3,500</span></div>
                 <ul role="list">
                   <li>Auth, dashboard, settings, billing</li>
                   <li>4–6 weeks</li>
@@ -439,7 +439,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card featured">
                 <h4>Marketplace / Two-Sided</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$6,000</span></div>
                 <ul role="list">
                   <li>User roles, messaging, payments split</li>
                   <li>6–8 weeks</li>
@@ -448,7 +448,7 @@ const jsonLd = [
               </article>
               <article class="pricing-card">
                 <h4>Internal Tool / Portal</h4>
-                <div class="price">From <span class="amount">$[REPLACE: price]</span></div>
+                <div class="price">From <span class="amount">$3,000</span></div>
                 <ul role="list">
                   <li>Admin panel, RBAC, reports, exports</li>
                   <li>4–6 weeks</li>
@@ -456,7 +456,7 @@ const jsonLd = [
                 </ul>
               </article>
             </div>
-            <p class="pricing-note">Add-ons: Stripe/PayPal setup ($[REPLACE: price]), custom API integrations ($[REPLACE: price] each). <a href="/contact/">Get a fixed quote →</a></p>
+            <p class="pricing-note">Add-ons: Stripe/PayPal setup ($250), custom API integrations ($200 each). <a href="/contact/">Get a fixed quote →</a></p>
           </div>
         </div>
 
@@ -471,7 +471,7 @@ const jsonLd = [
               <dt>Typical delivery</dt>
               <dd>4–8 weeks</dd>
               <dt>Starting from</dt>
-              <dd>$[REPLACE: price]</dd>
+              <dd>$3,500</dd>
               <dt>Includes</dt>
               <dd>Full stack, auth, payments, deployment, 30-day support</dd>
             </dl>
@@ -494,32 +494,32 @@ const jsonLd = [
         <article class="card">
           <h3>Stripe Integration</h3>
           <p>Subscriptions, one-time payments, Checkout portal, webhooks, tax, invoices.</p>
-          <div class="addon-price">+ $[REPLACE: price]</div>
+          <div class="addon-price">+ $250</div>
         </article>
         <article class="card">
           <h3>PayPal Integration</h3>
           <p>PayPal Checkout, Subscriptions, Marketplaces (for two-sided platforms).</p>
-          <div class="addon-price">+ $[REPLACE: price]</div>
+          <div class="addon-price">+ $150</div>
         </article>
         <article class="card">
           <h3>Custom API Integration</h3>
           <p>Any REST/GraphQL API: CRMs, ERPs, shipping, accounting, AI services.</p>
-          <div class="addon-price">+ $[REPLACE: price] each</div>
+          <div class="addon-price">+ $200 each</div>
         </article>
         <article class="card">
           <h3>Advanced SEO Setup</h3>
           <p>Schema markup, programmatic SEO, internationalization, Core Web Vitals monitoring.</p>
-          <div class="addon-price">+ $[REPLACE: price]</div>
+          <div class="addon-price">+ $300</div>
         </article>
         <article class="card">
           <h3>Accessibility Audit (WCAG 2.1 AA)</h3>
           <p>Automated + manual testing, remediation, VPAT generation.</p>
-          <div class="addon-price">+ $[REPLACE: price]</div>
+          <div class="addon-price">+ $400</div>
         </article>
         <article class="card">
           <h3>Ongoing Maintenance Retainer</h3>
-          <dd>Monthly updates, monitoring, priority support, quarterly reviews.</p>
-          <div class="addon-price">From $[REPLACE: price]/mo</div>
+          <p>Monthly updates, monitoring, priority support, quarterly reviews.</p>
+          <div class="addon-price">From $100/mo</div>
         </article>
       </div>
     </div>

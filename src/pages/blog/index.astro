@@ -1,8 +1,11 @@
 ---
 // Blog / Notes Page
 import Layout from '../../layouts/Layout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import wpCriticalErrorImg from '../../assets/images/blog/fix-wordpress-critical-error.svg';
+import reactBugsImg from '../../assets/images/blog/common-react-bugs.svg';
 
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
+const siteUrl = import.meta.env.SITE_URL || 'https://roysnehasish.dev';
 const title = 'Notes | Roy Snehasish';
 const description = 'Technical notes on React/Node.js debugging, WordPress speed optimization, full-stack development, and freelance web development. Written for developers and clients who want to understand the craft.';
 
@@ -19,7 +22,7 @@ const jsonLd = [
         '@id': `${siteUrl}/blog/fix-wordpress-critical-error/`,
         headline: 'How to Fix a WordPress Critical Error (Step-by-Step)',
         description: 'A systematic approach to diagnosing and fixing the "There has been a critical error on this website" message in WordPress.',
-        datePublished: '[REPLACE: YYYY-MM-DD]',
+        datePublished: '2026-03-15',
         author: { '@id': `${siteUrl}#person` },
         publisher: { '@id': `${siteUrl}#person` },
         mainEntityOfPage: { '@id': `${siteUrl}/blog/fix-wordpress-critical-error/` },
@@ -31,7 +34,7 @@ const jsonLd = [
         '@id': `${siteUrl}/blog/common-react-bugs/`,
         headline: '5 Common React Bugs and How to Fix Them',
         description: 'The React bugs I see most often in client codebases — and the patterns to fix them permanently.',
-        datePublished: '[REPLACE: YYYY-MM-DD]',
+        datePublished: '2026-03-10',
         author: { '@id': `${siteUrl}#person` },
         publisher: { '@id': `${siteUrl}#person` },
         mainEntityOfPage: { '@id': `${siteUrl}/blog/common-react-bugs/` },
@@ -53,7 +56,7 @@ const jsonLd = [
   <!-- Hero -->
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-json-ld='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"' + siteUrl + '","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"' + siteUrl + '/blog/","name":"Notes"}}]}'>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol role="list">
           <li><a href="/">Home</a></li>
           <li aria-current="page">Notes</li>
@@ -75,13 +78,17 @@ const jsonLd = [
         <!-- Article 1: WordPress Critical Error -->
         <article class="card post-card" itemscope itemtype="https://schema.org/BlogPosting">
           <div class="post-image">
-            <div class="post-placeholder" aria-label="Article thumbnail placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            </div>
+            <ResponsiveImage
+              src={wpCriticalErrorImg}
+              alt="How to Fix a WordPress Critical Error - Step-by-step debugging guide"
+              aspectRatio="16 / 10"
+              class="post-card-image"
+              priority
+            />
             <span class="post-category badge">WordPress</span>
           </div>
           <div class="post-content">
-            <time class="post-date" datetime="[REPLACE: YYYY-MM-DD]" itemprop="datePublished">[REPLACE: Month DD, YYYY]</time>
+            <time class="post-date" datetime="2026-03-15" itemprop="datePublished">March 15, 2026</time>
             <h2 itemprop="headline"><a href="/blog/fix-wordpress-critical-error/">How to Fix a WordPress Critical Error (Step-by-Step)</a></h2>
             <p class="post-excerpt" itemprop="description">A systematic approach to diagnosing and fixing the "There has been a critical error on this website" message in WordPress — from recovery mode to error logs to plugin conflicts.</p>
             <ul class="post-topics" role="list" aria-label="Topics covered">
@@ -92,7 +99,7 @@ const jsonLd = [
               <li>When to restore from backup</li>
             </ul>
             <div class="post-meta">
-              <span class="post-read-time">[REPLACE: e.g., 8 min read]</span>
+              <span class="post-read-time">8 min read</span>
               <a href="/blog/fix-wordpress-critical-error/" class="btn btn-outline btn-sm">Read Article →</a>
             </div>
           </div>
@@ -101,13 +108,17 @@ const jsonLd = [
         <!-- Article 2: Common React Bugs -->
         <article class="card post-card" itemscope itemtype="https://schema.org/BlogPosting">
           <div class="post-image">
-            <div class="post-placeholder" aria-label="Article thumbnail placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            </div>
+            <ResponsiveImage
+              src={reactBugsImg}
+              alt="5 Common React Bugs and How to Fix Them - Debugging patterns for React developers"
+              aspectRatio="16 / 10"
+              class="post-card-image"
+              priority
+            />
             <span class="post-category badge">React</span>
           </div>
           <div class="post-content">
-            <time class="post-date" datetime="[REPLACE: YYYY-MM-DD]" itemprop="datePublished">[REPLACE: Month DD, YYYY]</time>
+            <time class="post-date" datetime="2026-03-10" itemprop="datePublished">March 10, 2026</time>
             <h2 itemprop="headline"><a href="/blog/common-react-bugs/">5 Common React Bugs and How to Fix Them</a></h2>
             <p class="post-excerpt" itemprop="description">The React bugs I see most often in client codebases — stale closures, missing dependencies, state mutations, render loops, and hydration mismatches — and the patterns to fix them permanently.</p>
             <ul class="post-topics" role="list" aria-label="Topics covered">
@@ -118,149 +129,33 @@ const jsonLd = [
               <li>Hydration mismatches</li>
             </ul>
             <div class="post-meta">
-              <span class="post-read-time">[REPLACE: e.g., 10 min read]</span>
+              <span class="post-read-time">10 min read</span>
               <a href="/blog/common-react-bugs/" class="btn btn-outline btn-sm">Read Article →</a>
-            </div>
-          </div        </article>
-
-        <!-- Placeholder for future articles -->
-        <article class="card post-card post-placeholder-card" style="display: none;">
-          <div class="post-image">
-            <div class="post-placeholder" aria-label="Article thumbnail placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            </div>
-            <span class="post-category badge">[Category]</span>
-          </div>
-          <div class="post-content">
-            <time class="post-date" datetime="[REPLACE: YYYY-MM-DD]">[REPLACE: Date]</time>
-            <h2><a href="/blog/[slug]/">[Article Title]</a></h2>
-            <p class="post-excerpt">[One-sentence summary of what the article covers]</p>
-            <ul class="post-topics">
-              <li>[Key topic 1]</li>
-              <li>[Key topic 2]</li>
-              <li>[Key topic 3]</li>
-            </ul>
-            <div class="post-meta">
-              <span class="post-read-time">[X min read]</span>
-              <a href="/blog/[slug]/" class="btn btn-outline btn-sm">Read Article →</a>
             </div>
           </div>
         </article>
       </div>
 
-      <div class="text-center mt-8" id="more-posts-notice">
+      <div class="text-center mt-8">
         <p style="color: var(--color-text-muted);">More articles coming soon. <a href="/contact/" class="text-accent">Suggest a topic</a> you'd like me to cover.</p>
       </div>
     </div>
   </section>
-
-  <!-- Article Template (for reference) -->
-  <section class="section" style="background: var(--color-bg-muted);" aria-labelledby="template-title">
-    <div class="container">
-      <h2 id="template-title" class="visually-hidden">Article Template</h2>
-      <details class="template-details">
-        <summary>📝 Article Template — Copy this structure for new posts</summary>
-        <div class="template-content">
-          <pre><code>{/*
-Create: src/pages/blog/[slug]/index.astro
-
----
-import Layout from '../../../layouts/Layout.astro';
-
-const siteUrl = import.meta.env.SITE_URL || 'https://[REPLACE: your-domain.com]';
-const title = '[Article Title] | Notes | Roy Snehasish';
-const description = '[One-sentence summary for meta description - under 160 chars]';
-
-const jsonLd = [{
-  '@type': 'BlogPosting',
-  '@id': \`\${siteUrl}/blog/[slug]/\`,
-  headline: '[Article Title]',
-  description: '[Description]',
-  image: \`\${siteUrl}/images/blog/[slug].jpg\`,
-  datePublished: '[YYYY-MM-DD]',
-  dateModified: '[YYYY-MM-DD]',
-  author: { '@id': \`\${siteUrl}#person\` },
-  publisher: { '@id': \`\${siteUrl}#person\` },
-  mainEntityOfPage: { '@id': \`\${siteUrl}/blog/[slug]/\` },
-  keywords: '[keyword1, keyword2, keyword3]',
-  articleSection: '[WordPress / React / Node.js / Freelance / Full-Stack]'
-}];
----
-
-<Layout
-  title={title}
-  description={description}
-  currentPage="blog"
-  canonicalPath="/blog/[slug]/"
-  jsonLd={jsonLd}
-  ogImage="/images/blog/[slug].jpg"
-  ogType="article"
-  publishedTime="[YYYY-MM-DD]"
-  modifiedTime="[YYYY-MM-DD]"
-  section="[Category]"
-  tags={['tag1', 'tag2', 'tag3']}
->
-  <article class="blog-post">
-    <header class="post-header">
-      <span class="badge post-category">[Category]</span>
-      <h1>[Article Title]</h1>
-      <p class="post-lead">[2-3 sentence hook - what will the reader learn?]</p>
-      <div class="post-meta-full">
-        <time datetime="[YYYY-MM-DD]">[Month DD, YYYY]</time>
-        <span class="post-read-time">[X min read]</span>
-      </div>
-    </header>
-
-    <div class="post-toc">
-      <h3>In This Article</h3>
-      <nav><ul><li><a href="#section-1">[Section 1]</a></li>...</ul></nav>
-    </div>
-
-    <section id="section-1">
-      <h2>[Section 1 Heading]</h2>
-      <p>[Content...]</p>
-    </section>
-
-    <section id="section-2">
-      <h2>[Section 2 Heading]</h2>
-      <p>[Content...]</p>
-    </section>
-
-    <!-- Add code blocks, images, tables as needed -->
-
-    <footer class="post-footer">
-      <hr />
-      <p><strong>Need help with this?</strong> <a href="/contact/">I'm available for hire</a> — let's fix it together.</p>
-    </footer>
-  </article>
 </Layout>
 
 <style>
-  .blog-post { max-width: 800px; margin: 0 auto; }
-  .post-header { text-align: center; margin-bottom: var(--space-10); }
-  .post-lead { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 600px; margin: var(--space-4) auto 0; }
-  .post-meta-full { display: flex; justify-content: center; gap: var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-faint); }
-  .post-toc { background: var(--color-bg-muted); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-10); }
-  .post-toc h3 { font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-3); }
-  .post-toc a { color: var(--color-text-muted); font-size: var(--text-sm); }
-  .post-toc a:hover { color: var(--color-accent); }
-  .blog-post h2 { margin: var(--space-12) 0 var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-  .blog-post h2:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
-  .blog-post h3 { margin: var(--space-8) 0 var(--space-3); }
-  .blog-post pre { background: #1A1A2E; color: #E2E1DC; padding: var(--space-4); border-radius: var(--radius-md); overflow-x: auto; margin: var(--space-6) 0; }
-  .blog-post code { font-family: var(--font-mono); font-size: 0.9em; }
-  .blog-post pre code { background: none; padding: 0; font-size: inherit; }
-  .blog-post img { border-radius: var(--radius-lg); margin: var(--space-8) 0; }
-  .post-footer { margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--color-border); text-align: center; }
-</style>
-*/}</code></pre>
-        </div>
-      </details>
-    </div>
-  </section>
-</Layout>
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
 
-<style>
+  @media (max-width: 768px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .post-card {
     display: flex;
     flex-direction: column;
@@ -366,62 +261,5 @@ const jsonLd = [{
   .post-read-time {
     font-size: var(--text-sm);
     color: var(--color-text-faint);
-  }
-
-  .post-placeholder-card {
-    border-style: dashed;
-    border-color: var(--color-border-strong);
-  }
-
-  .template-details {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .template-details summary {
-    cursor: pointer;
-    font-weight: var(--weight-semibold);
-    color: var(--color-text);
-    padding: var(--space-2) 0;
-    list-style: none;
-  }
-
-  .template-details summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .template-details summary::before {
-    content: '▸ ';
-    display: inline-block;
-    transition: transform var(--transition-fast);
-    color: var(--color-accent);
-  }
-
-  .template-details[open] summary::before {
-    transform: rotate(90deg);
-  }
-
-  .template-content {
-    margin-top: var(--space-4);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .template-content pre {
-    overflow-x: auto;
-    background: #1A1A2E;
-    color: #E2E1DC;
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-    font-size: var(--text-sm);
-    line-height: var(--leading-normal);
-  }
-
-  .template-content code {
-    font-family: var(--font-mono);
   }
 </style>
